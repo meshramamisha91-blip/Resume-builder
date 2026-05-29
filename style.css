@@ -1,0 +1,49 @@
+body {
+    font-family: Arial;
+    background: #f4f4f4;
+}
+
+.container {
+    width: 40%;
+    margin: auto;
+    background: white;
+    padding: 20px;
+    margin-top: 50px;
+    border-radius: 10px;
+}
+
+input, textarea {
+    width: 100%;
+    margin: 10px 0;
+    padding: 10px;
+}
+
+button {
+    width: 100%;
+    padding: 10px;
+    background: #007bff;
+    color: white;
+    border: none;
+}
+
+.resume {
+    width: 60%;
+    margin: auto;
+    background: white;
+    padding: 30px;
+    margin-top: 50px;
+}
+.resume{
+max-width:1000px;
+width:100%;
+overflow:hidden;
+}
+
+.section, .box, .exp-box{
+page-break-inside:avoid;
+}
+
+p, div, span{
+word-wrap:break-word;
+overflow-wrap:break-word;
+}

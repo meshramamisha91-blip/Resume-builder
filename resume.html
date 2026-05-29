@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Professional Resume</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:#eef2f7;
+padding:30px;
+}
+
+.resume{
+max-width:950px;
+margin:auto;
+background:white;
+border-radius:14px;
+overflow:hidden;
+box-shadow:0 15px 35px rgba(0,0,0,0.08);
+}
+
+/* Header */
+.header{
+background:linear-gradient(135deg,#2563eb,#1d4ed8);
+color:white;
+padding:35px;
+text-align:center;
+}
+
+.header h1{
+font-size:34px;
+margin-bottom:8px;
+font-weight:700;
+}
+
+.header p{
+font-size:14px;
+margin:4px 0;
+word-break:break-word;
+}
+
+/* Main Layout */
+.main{
+display:grid;
+grid-template-columns:35% 65%;
+}
+
+/* Left */
+.left{
+background:#f8fafc;
+padding:30px;
+}
+
+/* Right */
+.right{
+padding:30px;
+}
+
+.section{
+margin-bottom:24px;
+page-break-inside:avoid;
+}
+
+.section h2{
+font-size:20px;
+color:#2563eb;
+margin-bottom:12px;
+padding-bottom:6px;
+border-bottom:1px solid #ddd;
+}
+
+.section p{
+font-size:15px;
+line-height:1.7;
+color:#444;
+margin:4px 0;
+word-break:break-word;
+}
+
+/* Skills */
+.skill{
+background:#e5e7eb;
+padding:9px 12px;
+border-radius:8px;
+margin-bottom:8px;
+font-size:14px;
+}
+
+/* Experience */
+.exp-box{
+margin-bottom:18px;
+padding-bottom:12px;
+border-bottom:1px dashed #ddd;
+}
+
+/* Buttons */
+.actions{
+text-align:center;
+padding:22px;
+}
+
+button{
+padding:12px 22px;
+margin:5px;
+border:none;
+border-radius:8px;
+background:#2563eb;
+color:white;
+font-size:16px;
+cursor:pointer;
+font-weight:600;
+}
+
+button:hover{
+background:#1d4ed8;
+}
+
+/* Mobile */
+@media(max-width:900px){
+.main{
+grid-template-columns:1fr;
+}
+}
+
+/* Print */
+@media print{
+.actions{display:none;}
+body{
+padding:0;
+background:white;
+}
+.resume{
+box-shadow:none;
+border-radius:0;
+max-width:100%;
+}
+.section,
+.job{
+page-break-inside:avoid;
+}
+
+}
+
+.cover-letter{
+margin-top:30px;
+border-top:2px solid #ccc;
+padding-top:15px;
+}
+
+.cover-letter p{
+font-size:14px;
+line-height:1.6;
+margin-bottom:10px;
+color:#222;
+text-align:justify;
+}
+@media print {
+  .page-break {
+    page-break-before: always;
+  }
+}
+
+
+</style>
+</head>
+
+<body>
+
+<div class="resume" id="resume-content">
+
+<!-- Header -->
+<div class="header">
+
+<h1>{{ data.name }}</h1>
+
+<p>{{ data.email }} | {{ data.phone }}</p>
+
+<p>{{ data.linkedin }} | {{ data.github }}</p>
+
+</div>
+
+<div class="main">
+
+<!-- Left Column -->
+<div class="left">
+
+<div class="section">
+<h2>Skills</h2>
+
+{% for skill in skills %}
+<div class="skill">{{ skill.name }} - {{ skill.level }}</div>
+{% endfor %}
+
+{% if tools %}
+<p><b>Tools:</b> {{ tools }}</p>
+{% endif %}
+
+{% if frameworks %}
+<p><b>Frameworks:</b> {{ frameworks }}</p>
+{% endif %}
+
+{% if languages %}
+<p><b>Languages:</b> {{ languages }}</p>
+{% endif %}
+
+</div>
+
+{% if certifications %}
+<div class="section">
+<h2>Certifications</h2>
+<p>{{ certifications }}</p>
+</div>
+{% endif %}
+
+</div>
+
+<!-- Right Column -->
+<div class="right">
+
+<div class="section">
+<h2>Professional Summary</h2>
+<p>
+Dedicated and motivated professional with strong technical skills,
+problem-solving ability and commitment to delivering quality results.
+</p>
+</div>
+
+<div class="section">
+<h2>Education</h2>
+
+{% if data.degree %}
+<div class="exp-box">
+<p><b>Graduation</b></p>
+<p>{{ data.degree }}</p>
+<p>{{ data.college }}</p>
+<p>{{ data.year }} | {{ data.cgpa }}</p>
+</div>
+{% endif %}
+
+{% if data.college12_name %}
+<div class="exp-box">
+<p><b>Higher Secondary (12th)</b></p>
+<p>{{ data.college12_name }}</p>
+<p>{{ data.college12_year }} | {{ data.college12_percent }}%</p>
+</div>
+{% endif %}
+
+{% if data.school_name %}
+<div class="exp-box">
+<p><b>Secondary School (10th)</b></p>
+<p>{{ data.school_name }}</p>
+<p>{{ data.school_year }} | {{ data.school_percent }}%</p>
+</div>
+{% endif %}
+
+</div>
+
+{% if experiences %}
+<div class="section">
+<h2>Experience</h2>
+
+{% for exp in experiences %}
+<div class="exp-box">
+<p><b>{{ exp.role }}</b> - {{ exp.company }}</p>
+<p>{{ exp.duration }}</p>
+<p>{{ exp.responsibilities }}</p>
+
+{% if exp.achievements %}
+<p><b>Achievements:</b> {{ exp.achievements }}</p>
+{% endif %}
+</div>
+{% endfor %}
+
+</div>
+{% endif %}
+
+{% if data.projects %}
+<div class="section">
+<h2>Projects</h2>
+<p>{{ data.projects }}</p>
+</div>
+{% endif %}
+<!-- Declaration -->
+<div class="section">
+
+<h2>Declaration</h2>
+
+<p>
+I hereby declare that the above information is true and correct...
+</p>
+
+</div>
+
+<!-- PAGE BREAK -->
+<div class="page-break"></div>
+
+<div class="section cover-letter">
+
+<h2>Cover Letter</h2>
+
+<p><b>Dear Hiring Manager,</b></p>
+
+<p>
+I am writing to express my interest in an opportunity within your esteemed organization. 
+I am a motivated and dedicated fresher with a strong academic background and a passion 
+for learning and professional growth.
+</p>
+
+<p>
+During my academic journey, I have developed key skills such as problem-solving, teamwork, 
+communication, and adaptability. I have also worked on projects and practical assignments 
+that helped me understand real-world applications of my field.
+</p>
+
+<p>
+I am a quick learner and always eager to take on new challenges. I believe my positive attitude, 
+strong work ethic, and willingness to learn will allow me to contribute effectively to your team.
+</p>
+
+<p>
+I am looking forward to an opportunity where I can enhance my skills and grow while adding value 
+to the organization.
+</p>
+
+<p>
+Thank you for your time and consideration. I would welcome the opportunity to discuss how I can 
+contribute to your organization.
+</p>
+
+<p style="margin-top:15px;">
+Sincerely,<br>
+<b>{{ data.name }}</b>
+</p>
+
+</div>
+
+</div>
+
+<div class="actions">
+
+<button type="button"
+onclick="window.print()">
+Print Resume
+</button>
+
+
+</div>
+
+
+
+<script>
+
+function downloadPDF(){
+
+const element=document.getElementById("resume-content");
+
+const options={
+margin:0,
+filename:'Professional_Resume.pdf',
+image:{type:'jpeg',quality:1},
+html2canvas:{scale:4,useCORS:true,scrollY:0},
+jsPDF:{unit:'in',format:'a4',orientation:'portrait'}
+};
+
+html2pdf().set(options).from(element).save();
+
+}
+
+</script>
+
+</body>
+</html>

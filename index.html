@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Resume Builder</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:
+linear-gradient(rgba(15,23,42,0.92), rgba(15,23,42,0.92)),
+url('https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=1600&auto=format&fit=crop');
+background-size:cover;
+background-position:center;
+background-attachment:fixed;
+min-height:100vh;
+padding:25px;
+scroll-behavior:smooth;
+overflow-x:hidden;
+}
+
+/* Layout */
+/* PREMIUM MAIN LAYOUT */
+
+.main-layout{
+display:grid;
+grid-template-columns: 52% 48%;
+gap:30px;
+
+max-width:1800px;
+margin:auto;
+
+align-items:stretch;
+padding-top:20px;
+}
+/* Left Form */
+/* LEFT FORM PANEL */
+.container{
+width:100%;
+
+background:
+linear-gradient(
+145deg,
+rgba(255,255,255,0.10),
+rgba(255,255,255,0.04)
+);
+
+backdrop-filter: blur(28px);
+-webkit-backdrop-filter: blur(28px);
+
+padding:38px;
+
+border-radius:34px;
+
+border:1px solid rgba(255,255,255,0.12);
+
+box-shadow:
+0 20px 60px rgba(0,0,0,0.45),
+inset 0 1px 0 rgba(255,255,255,0.08);
+
+position:relative;
+
+overflow:hidden;
+}
+
+/* TOP LIGHT EFFECT */
+
+.container::before{
+
+content:"";
+
+position:absolute;
+
+top:-120px;
+left:-120px;
+
+width:260px;
+height:260px;
+
+background:rgba(0,229,255,0.10);
+
+border-radius:50%;
+
+filter:blur(80px);
+
+}
+
+h2{
+text-align:center;
+color:#fff;
+margin-bottom:30px;
+font-size:34px;
+font-weight:700;
+letter-spacing:1px;
+text-shadow:0 4px 20px rgba(0,0,0,0.4);
+}
+
+h3{
+color:#fff;
+margin-top:18px;
+font-size:20px;
+font-weight:600;
+border-left:5px solid #00e5ff;
+padding-left:12px;
+margin-bottom:15px;
+}
+
+.form-grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:18px;
+}
+
+input,textarea,select{
+width:100%;
+padding:16px;
+border-radius:16px;
+border:1px solid rgba(255,255,255,0.12);
+background: rgba(255,255,255,0.08);
+color:#fff;
+font-size:14px;
+transition:0.3s ease;
+outline:none;
+}
+
+
+input::placeholder, textarea::placeholder{
+color:#eee;
+}
+
+input:focus,
+textarea:focus,
+select:focus{
+border:1px solid #00e5ff;
+background: rgba(255,255,255,0.15);
+box-shadow:0 0 18px rgba(0,229,255,0.35);
+transform:translateY(-2px);
+}
+
+textarea{
+grid-column:span 2;
+height:95px;
+resize:none;
+}
+
+button{
+padding:15px;
+border:none;
+border-radius:16px;
+background: linear-gradient(135deg,#00c6ff,#0072ff);
+color:white;
+cursor:pointer;
+font-weight:600;
+font-size:15px;
+transition:0.3s ease;
+box-shadow:0 10px 25px rgba(0,114,255,0.35);
+}
+
+button:hover{
+transform:translateY(-3px);
+box-shadow:0 15px 35px rgba(0,114,255,0.45);
+}
+
+/* Skill blocks */
+.skill-block{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:10px;
+margin-bottom:10px;
+grid-column:span 2;
+}
+
+/* Template Cards */
+.template-grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:12px;
+grid-column:span 2;
+}
+
+.template-card input{
+display:none;
+}
+
+.card-box{
+background:rgba(255,255,255,0.07);
+padding:20px;
+border-radius:20px;
+cursor:pointer;
+border:1px solid rgba(255,255,255,0.08);
+transition:0.35s ease;
+height:100%;
+backdrop-filter:blur(12px);
+}
+
+.card-box h4{
+color:white;
+margin-bottom:6px;
+}
+
+.card-box p{
+color:#eef;
+font-size:13px;
+line-height:1.5;
+}
+
+.template-card:hover .card-box{
+transform:translateY(-5px) scale(1.02);
+border-color:#00e5ff;
+box-shadow:0 15px 30px rgba(0,229,255,0.2);
+}
+
+.template-card input:checked + .card-box{
+border-color:#ffd700;
+box-shadow:0 0 14px rgba(255,215,0,0.45);
+}
+
+/* Right Preview */
+/* ============================= */
+/* PREMIUM PREVIEW PANEL */
+/* ============================= */
+
+/* ========================= */
+/* ULTRA PREMIUM PREVIEW */
+/* ========================= */
+
+.preview-panel{
+
+width:100%;
+
+position:sticky;
+top:20px;
+
+min-height:95vh;
+height:auto;
+
+background:
+linear-gradient(
+145deg,
+rgba(255,255,255,0.10),
+rgba(255,255,255,0.04)
+);
+
+backdrop-filter: blur(30px);
+-webkit-backdrop-filter: blur(30px);
+
+padding:22px;
+
+border-radius:32px;
+
+border:1px solid rgba(255,255,255,0.10);
+
+box-shadow:
+0 20px 60px rgba(0,0,0,0.45);
+
+display:flex;
+flex-direction:column;
+
+overflow:visible;
+
+min-width:0;
+align-items:stretch;
+justify-content:flex-start;
+}
+/* TITLE */
+
+
+/* HEADER */
+
+.preview-header{
+
+position:relative;
+
+z-index:2;
+
+padding:22px;
+
+border-radius:24px;
+
+background:
+linear-gradient(
+135deg,
+rgba(255,255,255,0.16),
+rgba(255,255,255,0.06)
+);
+
+border:1px solid rgba(255,255,255,0.10);
+
+margin-bottom:22px;
+
+flex-shrink:0;
+
+text-align:center;
+
+box-shadow:
+0 10px 30px rgba(0,0,0,0.25);
+}
+
+.preview-header h3{
+
+font-size:26px;
+
+font-weight:700;
+
+color:white;
+
+letter-spacing:1px;
+
+margin-bottom:8px;
+
+text-shadow:0 4px 20px rgba(0,0,0,0.35);
+}
+
+/* SUBTITLE */
+
+.preview-header p{
+
+font-size:13px;
+
+color:#dbeafe;
+
+letter-spacing:0.5px;
+
+margin-bottom:14px;
+}
+
+/* LIVE BADGE */
+
+.preview-header::after{
+
+content:"● LIVE ATS PREVIEW";
+
+display:inline-block;
+
+padding:7px 16px;
+
+border-radius:50px;
+
+font-size:11px;
+
+font-weight:700;
+
+background:rgba(0,255,140,0.15);
+
+color:#8bffcb;
+
+border:1px solid rgba(0,255,140,0.25);
+
+letter-spacing:1px;
+}
+
+/* FRAME */
+
+
+#previewFrame{
+
+width:100%;
+
+display:block;
+
+border:none;
+
+background:white;
+
+border-radius:24px;
+
+box-shadow:
+0 15px 40px rgba(0,0,0,0.35);
+
+transition:0.3s ease;
+
+flex:1;
+
+min-height:1200px;
+}
+/* HOVER */
+
+.preview-panel:hover #previewFrame{
+
+transform:scale(1.01);
+
+box-shadow:
+0 25px 70px rgba(0,0,0,0.45);
+}
+/* ANIMATION */
+
+@keyframes previewFade{
+
+from{
+opacity:0;
+transform:translateY(15px);
+}
+
+to{
+opacity:1;
+transform:translateY(0);
+}
+
+}
+.top-header{
+text-align:center;
+border-bottom:2px solid #ddd;
+padding-bottom:14px;
+margin-bottom:20px;
+}
+
+.top-header h1{
+font-size:30px;
+color:#111;
+}
+
+.top-header p{
+font-size:14px;
+color:#555;
+margin-top:4px;
+word-break:break-word;
+}
+
+.resume-section{
+margin-bottom:18px;
+}
+
+.resume-section h3{
+font-size:18px;
+color:#007bff;
+border-bottom:1px solid #ddd;
+padding-bottom:5px;
+margin-bottom:10px;
+}
+
+.resume-section p{
+font-size:14px;
+line-height:1.6;
+color:#444;
+margin:5px 0;
+word-break:break-word;
+}
+
+.skills-preview{
+display:flex;
+flex-wrap:wrap;
+gap:8px;
+}
+
+.skill-tag{
+background:#eef4ff;
+padding:6px 10px;
+border-radius:18px;
+font-size:13px;
+color:#0d47a1;
+}
+
+/* Responsive */
+
+@media(max-width:1100px){
+
+.main-layout{
+grid-template-columns:1fr;
+}
+
+.preview-panel{
+position:relative;
+height:auto;
+min-height:800px;
+}
+
+.container,
+.preview-panel{
+width:100%;
+}
+
+.form-grid{
+grid-template-columns:1fr;
+}
+
+textarea{
+grid-column:span 1;
+}
+
+.skill-block{
+grid-template-columns:1fr;
+}
+
+.template-grid{
+grid-template-columns:1fr;
+}
+
+}
+
+.section-box{
+background: rgba(255,255,255,0.06);
+padding:22px;
+border-radius:22px;
+margin-bottom:20px;
+border:1px solid rgba(255,255,255,0.08);
+transition:0.3s;
+}
+
+input:hover, textarea:hover{
+background: rgba(255,255,255,0.3);
+}
+.container, .preview-panel{
+animation: fadeIn 0.6s ease;
+}
+
+@keyframes fadeIn{
+from{opacity:0; transform:translateY(10px);}
+to{opacity:1; transform:translateY(0);}
+}
+
+.form-grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:18px;
+}
+
+h3{
+margin-top:25px;
+}
+
+input, textarea, select{
+transition: all 0.3s ease;
+}
+
+.section-box{
+margin-bottom:20px;
+transition:0.3s;
+}
+
+.section-box:hover{
+transform: translateY(-3px);
+box-shadow:0 10px 25px rgba(0,0,0,0.25);
+}
+
+input,
+textarea,
+button,
+.card-box,
+.section-box{
+animation:fadeUp 0.5s ease;
+}
+
+@keyframes fadeUp{
+from{
+opacity:0;
+transform:translateY(10px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+button[type="submit"]{
+width:100%;
+margin-top:15px;
+font-size:17px;
+padding:18px;
+}
+::-webkit-scrollbar{
+width:8px;
+}
+
+::-webkit-scrollbar-track{
+background:rgba(255,255,255,0.05);
+}
+
+::-webkit-scrollbar-thumb{
+background:#00c6ff;
+border-radius:20px;
+}
+
+</style>
+</head>
+
+
+<body>
+
+<div class="main-layout">
+
+<!-- LEFT FORM -->
+<div class="container">
+
+<h2>🚀 Premium Resume Builder</h2>
+
+<form action="/generate" method="POST">
+
+<div class="form-grid">
+
+<!-- Basic -->
+<input type="text" name="name" id="name" placeholder="Full Name" required>
+<input type="email" name="email" id="email" placeholder="Email" required>
+
+<input type="text" name="phone" id="phone" placeholder="Phone Number">
+<!-- CAREER OBJECTIVE -->
+<textarea name="career_objective" id="career_objective" placeholder="Career Objective (2-3 lines)"></textarea>
+<!-- SUMMARY -->
+<textarea name="summary" id="summary" placeholder="Professional Summary"></textarea>
+
+<input type="text" name="linkedin" id="linkedin" placeholder="LinkedIn URL">
+
+<input type="text" name="github" id="github" placeholder="GitHub URL">
+
+<input type="text" name="portfolio" id="portfolio" placeholder="Portfolio Website">
+
+<input type="text" name="leetcode" id="leetcode" placeholder="LeetCode Profile">
+
+</div>
+
+
+<div class="section-box">
+<!-- Education -->
+<h3>🎓 Education</h3>
+
+
+<input type="text" name="degree" id="degree" placeholder="Graduation Degree">
+<input type="text" name="college" id="college" placeholder="Graduation College">
+
+<input type="text" name="year" id="year" placeholder="Graduation Year">
+<input type="text" name="cgpa" id="cgpa" placeholder="CGPA">
+
+<input type="text" name="college12_name" id="college12_name" placeholder="12th College Name">
+<input type="text" name="college12_year" id="college12_year" placeholder="12th Passing Year">
+
+<input type="text" name="college12_percent" id="college12_percent" placeholder="12th Percentage">
+<input type="text" name="school_name" id="school_name" placeholder="10th School Name">
+
+<input type="text" name="school_year" id="school_year" placeholder="10th Passing Year">
+<input type="text" name="school_percent" id="school_percent" placeholder="10th Percentage">
+
+<textarea name="education_desc" placeholder="Education Details"></textarea>
+
+</div>
+
+<div class="section-box">
+<!-- SOFT SKILLS -->
+<textarea name="soft_skills" placeholder="Soft Skills (Communication, Leadership...)"></textarea>
+
+<!-- Skills -->
+<h3>💡 Skills</h3>
+
+
+<div id="skills-container" class="skill-block">
+<input type="text" name="skills_name[]" placeholder="Skill">
+<select name="skills_level[]">
+<option value="">Skill Level</option>
+<option>Beginner</option>
+<option>Intermediate</option>
+<option>Expert</option>
+</select>
+</div>
+
+<button type="button" onclick="addSkill()">➕ Add Skill</button>
+
+
+<input type="text" name="tools" id="tools" placeholder="Tools">
+<input type="text" name="frameworks" placeholder="Frameworks">
+
+<input type="text" name="languages" placeholder="Languages">
+<input type="text" name="certifications" placeholder="Certifications">
+<input type="text" name="availability" placeholder="Available From / Notice Period">
+
+</div>
+
+
+<!-- INTERNSHIP -->
+ <div class="section-box">
+<h3>🎓 Internship</h3>
+
+<input type="text" name="intern_role[]" placeholder="Internship Role">
+<input type="text" name="intern_company[]" placeholder="Company Name">
+<input type="text" name="intern_duration[]" placeholder="Duration">
+<textarea name="intern_desc[]" placeholder="Internship Work Description"></textarea>
+
+</div>
+
+<div class="section-box">
+<!-- Experience -->
+<h3>💼 Experience</h3>
+
+
+<input type="text" name="job_role[]" placeholder="Job Role">
+<input type="text" name="company[]" placeholder="Company Name">
+<input type="text" name="duration[]" placeholder="2022 - 2024">
+<textarea name="responsibilities[]" placeholder="Responsibilities"></textarea>
+<textarea name="job_achievements[]" placeholder="Achievements"></textarea>
+</div>
+
+<div class="section-box">
+<!-- ACHIEVEMENTS -->
+<h3>🏆 Achievements</h3>
+<textarea name="achievements" placeholder="Awards / Hackathons / Achievements"></textarea>
+</div>
+
+<div class="section-box">
+<!-- Projects -->
+<h3>🚀 Projects</h3>
+
+
+<textarea name="projects" id="projects" placeholder="Projects"></textarea>
+
+<select name="job_type">
+<option>Internship</option>
+<option>Full Time</option>
+<option>Freelance</option>
+</select>
+</div>
+
+<!-- TEMPLATE SECTION -->
+
+<div class="section-box">
+
+<h3>🎨 Select Template</h3>
+
+<div class="template-grid">
+
+
+<label class="template-card">
+<input type="radio" name="template" value="simple" required>
+<div class="card-box">
+<h4>Simple</h4>
+<p>Student / ATS Friendly</p>
+</div>
+</label>
+
+<label class="template-card">
+<input type="radio" name="template" value="professional">
+<div class="card-box">
+<h4>Professional</h4>
+<p>Corporate Blue Style</p>
+</div>
+</label>
+
+<label class="template-card">
+<input type="radio" name="template" value="premium">
+<div class="card-box">
+<h4>Premium</h4>
+<p>Luxury Black Gold</p>
+</div>
+</label>
+
+<label class="template-card">
+<input type="radio" name="template" value="ats">
+<div class="card-box">
+<h4>ATS</h4>
+<p>Job Portal Friendly</p>
+</div>
+</label>
+
+<label class="template-card">
+<input type="radio" name="template" value="creative">
+<div class="card-box">
+<h4>Creative</h4>
+<p>Modern Designer Style</p>
+</div>
+</label>
+
+<label class="template-card">
+
+<input type="radio" name="template" value="developer">
+
+<div class="card-box">
+<h4>Developer</h4>
+<p>Software Engineer Style</p>
+</div>
+
+</label>
+
+<label class="template-card">
+
+<input type="radio" name="template" value="executive">
+
+<div class="card-box">
+<h4>Executive</h4>
+<p>Senior Management Style</p>
+</div>
+
+</label>
+
+<label class="template-card">
+
+<input type="radio" name="template" value="dark">
+
+<div class="card-box">
+<h4>Dark Theme</h4>
+<p>Premium Black & Gold Style</p>
+</div>
+
+</label>
+
+<label class="template-card">
+
+<input type="radio" name="template" value="dual_dark">
+
+<div class="card-box">
+<h4>Dual Dark Theme</h4>
+<p>Premium Navy Gold Infographic Style</p>
+</div>
+
+</label>
+
+<label class="template-card">
+<input type="radio" name="template" value="minimal">
+
+<div class="card-box">
+<h4>Minimal</h4>
+<p>Clean White Elegant Design</p>
+</div>
+
+
+</label>
+</div>
+</div>
+
+<!-- AI FEATURE -->
+<textarea name="job_description" placeholder="Paste Job Description for ATS Optimization"></textarea>
+
+
+
+<button type="submit">Generate Resume</button>
+
+</form>
+
+</div>
+
+<!-- RIGHT PREVIEW (NEW) -->
+
+<div class="preview-panel">
+
+<div class="preview-header">
+
+<h3>📄 Live Resume Preview</h3>
+
+<p>
+Professional ATS Optimized Real-Time Resume Rendering
+</p>
+
+</div>
+
+<iframe
+id="previewFrame"
+sandbox="allow-same-origin allow-scripts">
+</iframe>
+
+</div>
+<script>
+
+// 🔵 FIND FORM
+const form = document.querySelector(".container form");
+
+// 🔵 ADD THIS (DEBOUNCE FIX)
+let timeout = null;
+
+// 🔵 INPUT LISTENER (OPTIMIZED)
+form.addEventListener("input", function () {
+
+    clearTimeout(timeout);
+
+    timeout = setTimeout(updatePreview, 400); // delay fix
+});
+
+// 🔵 FIRST LOAD
+window.addEventListener("load", function () {
+    setTimeout(updatePreview, 300);
+});
+
+function updatePreview() {
+
+    const formData = new FormData(form);
+
+    fetch("/preview", {
+        method: "POST",
+        body: formData
+    })
+    .then(res => res.text())
+    .then(html => {
+
+        const frame = document.getElementById("previewFrame");
+
+        if (frame && html) {
+           frame.style.opacity = "0";
+
+setTimeout(()=>{
+
+frame.srcdoc = html;
+
+frame.style.opacity = "1";
+
+},200);
+        }
+    })
+    .catch(err => {
+        console.log("Preview Error:", err);
+    });
+}
+
+</script>
+<script>
+
+function addSkill(){
+const container=document.getElementById("skills-container");
+
+const div=document.createElement("div");
+div.className="skill-block";
+div.innerHTML=`
+<input type="text" name="skills_name[]" placeholder="Skill">
+<select name="skills_level[]">
+<option value="">Skill Level</option>
+<option>Beginner</option>
+<option>Intermediate</option>
+<option>Expert</option>
+</select>
+`;
+
+container.parentNode.insertBefore(div, container.nextSibling);
+}
+
+</script>
+
+</body>
+</html>

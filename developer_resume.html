@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Developer Resume</title>
+
+<style>
+
+/* ===================================================
+   SAFE DEVELOPER RESUME
+   Exact Design Preserved + Email PDF Safe
+=================================================== */
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial, Helvetica, sans-serif;
+}
+
+html,body{
+margin:0;
+padding:0;
+background:#d9dde2;
+}
+
+body{
+padding:20px;
+}
+
+/* Main Resume */
+.resume{
+width:210mm;
+min-height:297mm;
+margin:0 auto;
+background:#ffffff;
+box-shadow:0 10px 25px rgba(0,0,0,0.15);
+overflow:hidden;
+}
+
+/* Table Layout */
+.layout{
+width:100%;
+border-collapse:collapse;
+table-layout:fixed;
+}
+
+.layout td{
+vertical-align:top;
+}
+
+/* Left Panel */
+.left{
+width:33%;
+background:#1e90ff;
+color:#ffffff;
+padding:28px 22px;
+}
+
+.left h1{
+font-size:30px;
+line-height:1.15;
+margin-bottom:8px;
+font-weight:700;
+word-wrap:break-word;
+overflow-wrap:break-word;
+}
+
+.left h2{
+font-size:17px;
+font-weight:400;
+margin-bottom:22px;
+color:#eaf4ff;
+line-height:1.4;
+}
+
+/* Contact */
+.contact{
+margin-bottom:28px;
+}
+
+.contact p{
+font-size:13px;
+line-height:1.7;
+margin-bottom:7px;
+word-wrap:break-word;
+overflow-wrap:break-word;
+}
+
+/* Sidebar Sections */
+.side-section{
+margin-bottom:28px;
+page-break-inside:avoid;
+}
+
+.side-section h3{
+font-size:20px;
+margin-bottom:10px;
+padding-bottom:6px;
+border-bottom:1px solid rgba(255,255,255,0.35);
+font-weight:700;
+}
+
+.skill{
+padding:7px 0;
+font-size:13px;
+border-bottom:1px solid rgba(255,255,255,0.18);
+line-height:1.5;
+word-wrap:break-word;
+}
+
+/* Right Panel */
+.right{
+width:67%;
+padding:28px 24px;
+background:#ffffff;
+}
+
+/* Sections */
+.section{
+margin-bottom:26px;
+page-break-inside:avoid;
+}
+
+.section h2{
+font-size:24px;
+color:#222;
+margin-bottom:10px;
+padding-bottom:6px;
+border-bottom:2px solid #e5e5e5;
+font-weight:700;
+}
+
+.section p{
+font-size:14px;
+line-height:1.7;
+color:#444;
+margin-bottom:7px;
+word-wrap:break-word;
+overflow-wrap:break-word;
+}
+.section{
+margin-bottom:26px;
+page-break-inside:avoid;
+width:100%;
+box-sizing:border-box;
+overflow:hidden;
+word-wrap:break-word;
+overflow-wrap:break-word;
+padding:0 20px;
+}
+
+.section p{
+font-size:14px;
+line-height:1.7;
+color:#444;
+margin-bottom:7px;
+word-wrap:break-word;
+overflow-wrap:break-word;
+}
+
+/* Experience */
+.exp{
+margin-bottom:20px;
+padding-left:16px;
+border-left:4px solid #1e90ff;
+page-break-inside:avoid;
+}
+
+.exp h3{
+font-size:18px;
+color:#1e90ff;
+margin-bottom:5px;
+font-weight:700;
+}
+
+.exp h4{
+font-size:14px;
+color:#666;
+margin-bottom:8px;
+font-weight:400;
+line-height:1.5;
+}
+
+.exp ul{
+padding-left:18px;
+margin-top:6px;
+}
+
+.exp li{
+font-size:14px;
+line-height:1.6;
+margin-bottom:5px;
+color:#444;
+word-wrap:break-word;
+}
+
+/* Buttons */
+.actions{
+text-align:center;
+padding:22px;
+}
+
+button{
+padding:12px 22px;
+margin:5px;
+border:none;
+background:#1e90ff;
+color:white;
+font-size:15px;
+font-weight:700;
+border-radius:6px;
+cursor:pointer;
+}
+
+button:hover{
+background:#0d73d1;
+}
+
+/* Print */
+@media print{
+
+.actions{
+display:none !important;
+visibility:hidden !important;
+height:0 !important;
+overflow:hidden !important;
+}
+
+html,body{
+padding:0;
+margin:0;
+background:#ffffff;
+}
+
+.resume{
+width:210mm;
+min-height:auto;
+margin:0 auto;
+box-shadow:none !important;
+}
+
+.section,
+.exp,
+.side-section{
+page-break-inside:avoid;
+}
+.section,
+.job{
+page-break-inside:avoid;
+}
+@page {
+margin: 0;
+}
+
+@media print {
+
+html, body {
+margin: 0 !important;
+padding: 0 !important;
+background: #fff !important;
+}
+
+/* Chrome print header/footer remove hint */
+body {
+-webkit-print-color-adjust: exact;
+print-color-adjust: exact;
+}
+
+}
+
+}
+
+.cover-letter{
+margin-top:30px;
+border-top:2px solid #ccc;
+padding:20px;
+width:100%;
+box-sizing:border-box;
+overflow:hidden;
+word-wrap:break-word;
+overflow-wrap:break-word;
+background:#fff;
+}
+
+.cover-letter p{
+font-size:14px;
+line-height:1.7;
+margin-bottom:10px;
+color:#222;
+text-align:justify;
+word-wrap:break-word;
+overflow-wrap:break-word;
+}
+@media print {
+  .page-break {
+    page-break-before: always;
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="resume" id="resume-content">
+
+<table class="layout">
+
+<tr>
+
+<!-- LEFT -->
+<td class="left">
+
+<h1>{{ data.name }}</h1>
+<h2>Software Developer</h2>
+
+<div class="contact">
+
+{% if data.phone %}
+<p>Phone: {{ data.phone }}</p>
+{% endif %}
+
+{% if data.email %}
+<p>Email: {{ data.email }}</p>
+{% endif %}
+
+{% if data.linkedin %}
+<p>LinkedIn: {{ data.linkedin }}</p>
+{% endif %}
+
+{% if data.github %}
+<p>GitHub: {{ data.github }}</p>
+{% endif %}
+
+{% if data.portfolio %}
+<p>Portfolio: {{ data.portfolio }}</p>
+{% endif %}
+
+{% if data.leetcode %}
+<p>LeetCode: {{ data.leetcode }}</p>
+{% endif %}
+
+{% if data.availability %}
+<p>Available: {{ data.availability }}</p>
+{% endif %}
+
+</div>
+
+<div class="side-section">
+
+<h3>Skills</h3>
+
+{% for skill in skills %}
+<div class="skill">{{ skill.name }}</div>
+{% endfor %}
+
+{% if tools %}
+<div class="skill">{{ tools }}</div>
+{% endif %}
+
+{% if frameworks %}
+<div class="skill">{{ frameworks }}</div>
+{% endif %}
+
+{% if languages %}
+<div class="skill">{{ languages }}</div>
+{% endif %}
+
+{% if soft_skills %}
+<div class="skill">Soft Skills: {{ soft_skills }}</div>
+{% endif %}
+
+</div>
+
+{% if certifications %}
+<div class="side-section">
+<h3>Certifications</h3>
+<div class="skill">{{ certifications }}</div>
+</div>
+{% endif %}
+
+</td>
+
+<!-- RIGHT -->
+<td class="right">
+
+<div class="section">
+
+<h2>Professional Summary</h2>
+
+{% if data.summary %}
+<p>{{ data.summary }}</p>
+{% else %}
+<p>
+Dedicated software developer skilled in building efficient web
+applications, backend systems and solving technical challenges.
+Strong knowledge of coding standards and modern development tools.
+</p>
+{% endif %}
+
+</div>
+
+{% if data.career_objective %}
+<div class="section">
+
+<h2>Career Objective</h2>
+
+<p>{{ data.career_objective }}</p>
+
+</div>
+{% endif %}
+
+
+{% if experiences %}
+<div class="section">
+
+<h2>Experience</h2>
+
+{% for exp in experiences %}
+<div class="exp">
+
+<h3>{{ exp.role }}</h3>
+<h4>{{ exp.company }}{% if exp.duration %} | {{ exp.duration }}{% endif %}</h4>
+
+<ul>
+
+{% if exp.responsibilities %}
+<li>{{ exp.responsibilities }}</li>
+{% endif %}
+
+{% if exp.achievements %}
+<li>{{ exp.achievements }}</li>
+{% endif %}
+
+</ul>
+
+</div>
+{% endfor %}
+
+</div>
+{% endif %}
+
+<div class="section">
+
+<h2>Education</h2>
+
+{% if data.degree %}
+<p><b>{{ data.degree }}</b></p>
+<p>{{ data.college }}</p>
+<p>{{ data.year }}{% if data.cgpa %} | CGPA: {{ data.cgpa }}{% endif %}</p>
+<br>
+{% endif %}
+
+{% if data.education_desc %}
+<p>{{ data.education_desc }}</p>
+{% endif %}
+
+{% if data.college12_name %}
+<p>{{ data.college12_name }}</p>
+<p>{{ data.college12_year }}{% if data.college12_percent %} | {{ data.college12_percent }}%{% endif %}</p>
+<br>
+{% endif %}
+
+{% if data.school_name %}
+<p>{{ data.school_name }}</p>
+<p>{{ data.school_year }}{% if data.school_percent %} | {{ data.school_percent }}%{% endif %}</p>
+{% endif %}
+
+</div>
+
+{% if data.projects %}
+<div class="section">
+
+<h2>Projects</h2>
+<p>{{ data.projects }}</p>
+
+</div>
+{% endif %}
+
+
+{% if internships %}
+<div class="section">
+
+<h2>Internships</h2>
+
+{% for intern in internships %}
+<div class="exp">
+
+<h3>{{ intern.role }}</h3>
+<h4>{{ intern.company }} | {{ intern.duration }}</h4>
+
+<p>{{ intern.desc }}</p>
+
+</div>
+{% endfor %}
+
+</div>
+{% endif %}
+
+{% if data.achievements %}
+<div class="section">
+
+<h2>Achievements</h2>
+
+<p>{{ data.achievements }}</p>
+
+</div>
+{% endif %}
+
+{% if data.job_type %}
+<div class="section">
+
+<h2>Preferred Job Type</h2>
+
+<p>{{ data.job_type }}</p>
+
+</div>
+{% endif %}
+
+{% if data.job_description %}
+<div class="section">
+
+<h2>Target Job Description</h2>
+
+<p>{{ data.job_description }}</p>
+
+</div>
+{% endif %}
+</td>
+
+</tr>
+
+</table>
+
+<!-- Declaration -->
+<div class="section">
+
+<h2>Declaration</h2>
+
+<p>
+I hereby declare that the above information is true and correct...
+</p>
+
+</div>
+
+<!-- PAGE BREAK -->
+<div class="page-break"></div>
+
+<div class="section cover-letter">
+
+<h2>Cover Letter</h2>
+
+<p><b>Dear Hiring Manager,</b></p>
+
+<p>
+I am writing to express my interest in an opportunity within your esteemed organization. 
+I am a motivated and dedicated fresher with a strong academic background and a passion 
+for learning and professional growth.
+</p>
+
+<p>
+During my academic journey, I have developed key skills such as problem-solving, teamwork, 
+communication, and adaptability. I have also worked on projects and practical assignments 
+that helped me understand real-world applications of my field.
+</p>
+
+<p>
+I am a quick learner and always eager to take on new challenges. I believe my positive attitude, 
+strong work ethic, and willingness to learn will allow me to contribute effectively to your team.
+</p>
+
+<p>
+I am looking forward to an opportunity where I can enhance my skills and grow while adding value 
+to the organization.
+</p>
+
+<p>
+Thank you for your time and consideration. I would welcome the opportunity to discuss how I can 
+contribute to your organization.
+</p>
+
+<p style="margin-top:15px;">
+Sincerely,<br>
+<b>{{ data.name }}</b>
+</p>
+
+</div>
+</div>
+
+<!-- Buttons -->
+<div class="actions">
+
+<button type="button"
+onclick="window.print()">
+Print Resume
+</button>
+
+
+</div>
+
+</body>
+</html>

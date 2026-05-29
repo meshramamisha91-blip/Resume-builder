@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<title>Premium Dark Theme Resume</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+html,body{
+margin:0;
+padding:0;
+background:#d3d3d3;
+}
+
+body{
+padding:25px;
+}
+
+/* PAGE */
+.resume{
+width:900px;
+margin:auto;
+background:#172532;
+color:#ffffff;
+box-shadow:0 15px 35px rgba(0,0,0,0.18);
+overflow:visible;
+padding-bottom:40px;
+}
+
+/* TOP HEADER */
+.header{
+height:210px;
+position:relative;
+background:#172532;
+overflow:hidden;
+}
+
+/* Golden Corner */
+.header:before{
+content:"";
+position:absolute;
+right:0;
+top:0;
+width:0;
+height:0;
+border-top:130px solid #d8a114;
+border-left:130px solid transparent;
+}
+
+/* Blue Layer */
+.header:after{
+content:"";
+position:absolute;
+right:28px;
+top:0;
+width:0;
+height:0;
+border-top:95px solid #31485e;
+border-left:95px solid transparent;
+}
+
+/* Profile */
+.profile-ring{
+position:absolute;
+left:38px;
+top:28px;
+width:150px;
+height:150px;
+border-radius:50%;
+background:#d8a114;
+padding:8px;
+}
+
+.profile{
+width:100%;
+height:100%;
+border-radius:50%;
+background:
+linear-gradient(45deg,#cfcfcf 25%,transparent 25%),
+linear-gradient(-45deg,#cfcfcf 25%,transparent 25%),
+linear-gradient(45deg,transparent 75%,#cfcfcf 75%),
+linear-gradient(-45deg,transparent 75%,#cfcfcf 75%);
+background-size:22px 22px;
+background-position:0 0,0 11px,11px -11px,-11px 0;
+}
+
+/* Name */
+.name{
+position:absolute;
+left:235px;
+top:48px;
+}
+
+.name h1{
+font-size:46px;
+color:#d8a114;
+letter-spacing:1px;
+margin-bottom:8px;
+}
+
+.name h2{
+font-size:22px;
+font-weight:400;
+}
+
+/* Gold Curve */
+.curve{
+height:14px;
+background:#d8a114;
+border-radius:0 50px 0 0;
+margin-left:230px;
+}
+
+/* BODY */
+.main{
+width:100%;
+display:flex;
+align-items:flex-start;
+}
+
+/* LEFT */
+.left{
+width:34%;
+padding:28px;
+border-right:3px solid #d8a114;
+background:#172532;
+flex-shrink:0;
+}
+
+/* RIGHT */
+.right{
+width:66%;
+padding:28px;
+background:#172532;
+flex:1;
+}
+
+/* SECTION */
+.section{
+margin-bottom:32px;
+page-break-inside:avoid;
+}
+
+.section-title{
+font-size:24px;
+color:#d8a114;
+margin-bottom:12px;
+padding-bottom:7px;
+padding-left:22px;
+border-bottom:1px solid #d8a114;
+position:relative;
+}
+
+.section-title:before{
+content:"";
+position:absolute;
+left:0;
+top:7px;
+width:11px;
+height:11px;
+border-radius:50%;
+background:#d8a114;
+}
+
+.text{
+font-size:14px;
+line-height:1.8;
+color:#f1f1f1;
+}
+
+/* Skills */
+.skill{
+margin-bottom:14px;
+}
+
+.skill-name{
+font-size:14px;
+margin-bottom:6px;
+}
+
+.bar{
+height:8px;
+background:#3f5161;
+border-radius:30px;
+overflow:hidden;
+}
+
+.fill{
+height:100%;
+background:#d8a114;
+}
+
+/* Timeline */
+.card{
+margin-bottom:24px;
+padding-left:18px;
+border-left:3px solid #d8a114;
+position:relative;
+page-break-inside:avoid;
+}
+
+.card:before{
+content:"";
+position:absolute;
+left:-7px;
+top:4px;
+width:11px;
+height:11px;
+border-radius:50%;
+background:#d8a114;
+}
+
+.card h4{
+font-size:18px;
+color:#d8a114;
+margin-bottom:5px;
+}
+
+.card h5{
+font-size:14px;
+font-weight:400;
+margin-bottom:8px;
+}
+
+.card p,
+.card li{
+font-size:14px;
+line-height:1.7;
+color:#f1f1f1;
+}
+
+.card ul{
+padding-left:18px;
+}
+
+/* Contact */
+.contact p{
+margin-bottom:8px;
+font-size:14px;
+}
+
+/* Buttons */
+.actions{
+text-align:center;
+padding:22px;
+}
+
+.actions{
+width:100%;
+display:flex;
+justify-content:center;
+align-items:center;
+gap:15px;
+flex-wrap:wrap;
+padding:35px 0 50px;
+background:transparent;
+}
+
+.actions button,
+.actions a,
+.print-btn,
+.download-btn{
+
+padding:14px 28px;
+
+border:none;
+
+background:#d8a114;
+
+color:#111 !important;
+
+font-size:16px;
+
+font-weight:700;
+
+border-radius:8px;
+
+cursor:pointer;
+
+transition:0.3s;
+
+text-decoration:none;
+
+display:inline-flex;
+
+align-items:center;
+
+justify-content:center;
+
+min-width:220px;
+
+height:52px;
+}
+
+.actions button:hover,
+.actions a:hover,
+.print-btn:hover,
+.download-btn:hover{
+
+background:#bf8c0f;
+
+transform:translateY(-2px);
+}
+
+button:hover{
+background:#bf8c0f;
+}
+
+/* PRINT / PDF */
+@media print{
+
+.actions{
+display:none !important;
+height:0 !important;
+overflow:hidden !important;
+}
+
+body{
+padding:0;
+background:white;
+}
+
+.resume{
+width:900px;
+margin:0 auto;
+box-shadow:none;
+}
+
+.section,
+.job{
+page-break-inside:avoid;
+}
+
+.download-btn{
+display:none !important;
+}
+
+}
+
+/* =========================
+   COVER LETTER FINAL FIX
+========================= */
+
+.cover-letter{
+background:#172532;
+padding:45px;
+margin-top:40px;
+border-top:3px solid #d8a114;
+
+page-break-before:always;
+break-before:page;
+
+width:100%;
+min-height:auto;
+
+box-sizing:border-box;
+
+display:block;
+clear:both;
+
+overflow:visible;
+}
+
+.cover-letter h2{
+font-size:30px;
+color:#d8a114;
+margin-bottom:25px;
+}
+
+.cover-letter p{
+font-size:14px;
+line-height:1.9;
+margin-bottom:16px;
+color:#f1e8e8;
+text-align:justify;
+}
+
+.signature{
+margin-top:35px;
+}
+
+.actions{
+text-align:center;
+padding:35px 0 50px;
+background:transparent;
+}
+
+.actions button{
+padding:14px 28px;
+margin:8px;
+border:none;
+background:#d8a114;
+color:#111;
+font-size:16px;
+font-weight:700;
+border-radius:8px;
+cursor:pointer;
+transition:0.3s;
+}
+
+.actions button:hover{
+background:#bf8c0f;
+transform:translateY(-2px);
+}
+
+/* PRINT SAFE */
+@media print{
+.cover-letter{
+page-break-before:always !important;
+break-before:page !important;
+padding:40px !important;
+min-height:1120px !important;
+overflow:hidden !important;
+}
+}
+
+@media print {
+  .page-break {
+    page-break-before: always;
+  }
+}
+
+@media print{
+
+@page{
+    size:A4;
+    margin:0;
+}
+
+html, body{
+    margin:0 !important;
+    padding:0 !important;
+    background:#fff !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+}
+
+.resume{
+    width:210mm !important;
+    min-height:auto !important;
+    margin:0 auto !important;
+    box-shadow:none !important;
+    overflow:visible !important;
+    background:#172532 !important;
+}
+
+/* STOP CUTTING ANY SECTION */
+.section,
+.card,
+.declaration{
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+}
+
+.cover-letter{
+    page-break-inside: auto !important;
+    break-inside: auto !important;
+}
+
+/* FIX DECLARATION FULL WIDTH */
+.declaration{
+    width:calc(100% - 56px) !important;
+    margin:0 28px 0 28px !important;
+    padding:20px 0 !important;
+    box-sizing:border-box !important;
+    clear:both !important;
+    overflow:visible !important;
+}
+/* HIDE BUTTONS */
+.actions{
+    display:none !important;
+}
+
+.actions{
+position:relative !important;
+z-index:9999 !important;
+overflow:visible !important;
+}
+
+body{
+overflow:visible !important;
+}
+
+/* COVER LETTER NEW PAGE */
+.page-break{
+    page-break-before: always !important;
+    break-before: page !important;
+}
+
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="resume" id="resume-content">
+
+<!-- HEADER -->
+<div class="header">
+
+<div class="profile-ring">
+<div class="profile"></div>
+</div>
+
+<div class="name">
+<h1>{{ data.name }}</h1>
+<h2>Professional Designation</h2>
+</div>
+
+</div>
+
+<div class="curve"></div>
+
+<!-- CONTENT -->
+<table class="main">
+
+<tr>
+
+<!-- LEFT -->
+<td class="left">
+
+<div class="section">
+
+<div class="section-title">About</div>
+
+<div class="text">
+
+{% if data.career_objective %}
+{{ data.career_objective }}
+{% else %}
+Highly motivated professional with leadership,
+problem solving, communication and execution skills.
+Focused on delivering measurable results.
+{% endif %}
+
+</div>
+</div>
+
+<div class="section">
+
+<div class="section-title">Skills</div>
+
+{% for skill in skills %}
+<div class="skill">
+<div class="skill-name">{{ skill.name }}</div>
+<div class="bar"><div class="fill" style="width:88%;"></div></div>
+</div>
+{% endfor %}
+
+{% if tools %}
+<div class="text">{{ tools }}</div>
+{% endif %}
+
+{% if frameworks %}
+<div class="text">{{ frameworks }}</div>
+{% endif %}
+
+</div>
+
+<div class="section">
+
+<div class="section-title">Language</div>
+<div class="text">{{ languages }}</div>
+{% if soft_skills %}
+<div class="text" style="margin-top:10px;">
+<b>Soft Skills:</b> {{ soft_skills }}
+</div>
+{% endif %}
+
+</div>
+
+<div class="section">
+
+<div class="section-title">Contact</div>
+
+<div class="contact">
+
+{% if data.phone %}
+<p>📞 {{ data.phone }}</p>
+{% endif %}
+
+{% if data.email %}
+<p>📧 {{ data.email }}</p>
+{% endif %}
+
+{% if data.linkedin %}
+<p>🔗 {{ data.linkedin }}</p>
+{% endif %}
+
+{% if data.github %}
+<p>💻 {{ data.github }}</p>
+{% endif %}
+
+{% if data.availability %}
+<p>⏰ {{ data.availability }}</p>
+{% endif %}
+
+{% if data.portfolio %}
+<p>🌐 {{ data.portfolio }}</p>
+{% endif %}
+
+{% if data.leetcode %}
+<p>💡 {{ data.leetcode }}</p>
+{% endif %}
+
+</div>
+
+</div>
+
+
+
+</td>
+
+<!-- RIGHT -->
+<td class="right">
+
+
+<div class="section">
+
+  {% if data.summary %}
+<div class="section">
+
+<div class="section-title">Professional Summary</div>
+
+<div class="text">
+{{ data.summary }}
+</div>
+
+</div>
+{% endif %}
+
+<div class="section-title">Education</div>
+
+{% if data.degree %}
+<div class="card">
+<h4>{{ data.degree }}</h4>
+<h5>{{ data.year }}</h5>
+<p>{{ data.college }}</p>
+<p>CGPA: {{ data.cgpa }}</p>
+{% if data.education_desc %}
+<p>{{ data.education_desc }}</p>
+{% endif %}
+</div>
+{% endif %}
+
+{% if data.college12_name %}
+<div class="card">
+<h4>Higher Secondary</h4>
+<h5>{{ data.college12_year }}</h5>
+<p>{{ data.college12_name }}</p>
+<p>{{ data.college12_percent }}%</p>
+</div>
+{% endif %}
+
+{% if data.school_name %}
+<div class="card">
+<h4>Secondary</h4>
+<h5>{{ data.school_year }}</h5>
+<p>{{ data.school_name }}</p>
+<p>{{ data.school_percent }}%</p>
+</div>
+{% endif %}
+
+</div>
+
+{% if experiences %}
+<div class="section">
+
+<div class="section-title">Work Experience</div>
+
+{% for exp in experiences %}
+<div class="card">
+
+<h4>{{ exp.role }}</h4>
+<h5>{{ exp.company }} | {{ exp.duration }}</h5>
+
+<ul>
+
+{% if exp.responsibilities %}
+<li>{{ exp.responsibilities }}</li>
+{% endif %}
+
+{% if exp.achievements %}
+<li>{{ exp.achievements }}</li>
+{% endif %}
+
+</ul>
+
+</div>
+{% endfor %}
+
+{% if data.projects %}
+<div class="section">
+
+<div class="section-title">Projects</div>
+
+<div class="card">
+<p>{{ data.projects }}</p>
+</div>
+
+</div>
+{% endif %}
+
+{% if internships %}
+<div class="section">
+
+<div class="section-title">Internships</div>
+
+{% for intern in internships %}
+<div class="card">
+
+<h4>{{ intern.role }}</h4>
+<h5>{{ intern.company }} | {{ intern.duration }}</h5>
+
+<p>{{ intern.desc }}</p>
+
+</div>
+{% endfor %}
+
+</div>
+{% endif %}
+
+
+
+{% if data.achievements %}
+<div class="section">
+
+<div class="section-title">Achievements</div>
+
+<div class="card">
+<p>{{ data.achievements }}</p>
+</div>
+
+</div>
+{% endif %}
+
+
+{% if certifications %}
+<div class="section">
+
+<div class="section-title">Reference</div>
+
+<div class="text">{{ certifications }}</div>
+
+</div>
+{% endif %}
+
+{% if data.job_type %}
+<div class="section">
+
+<div class="section-title">Preferred Job Type</div>
+
+<div class="text">
+{{ data.job_type }}
+</div>
+
+</div>
+{% endif %}
+
+{% if data.job_description %}
+<div class="section">
+
+<div class="section-title">Target Job Description</div>
+
+<div class="card">
+<p>{{ data.job_description }}</p>
+</div>
+
+</div>
+{% endif %}
+
+{% endif %}
+
+</td>
+
+</tr>
+
+</table>
+
+<!-- Declaration -->
+
+
+<div class="section declaration">
+
+<div class="section-title">Declaration</div>
+
+<div class="text declaration-text">
+I hereby declare that the above information is true and correct to the best of my knowledge and belief.
+</div>
+
+</div>
+
+<!-- PAGE BREAK -->
+<div class="page-break"></div>
+
+<!-- COVER LETTER -->
+<div class="cover-letter">
+
+<h2>Cover Letter</h2>
+
+<p><b>Dear Hiring Manager,</b></p>
+
+<p>
+I am writing to express my interest in an opportunity within your esteemed organization.
+I am a motivated and dedicated fresher with a strong academic background and a passion
+for learning and professional growth.
+</p>
+
+<p>
+During my academic journey, I have developed key skills such as problem-solving, teamwork,
+communication, and adaptability. I have also worked on projects and practical assignments
+that helped me understand real-world applications of my field.
+</p>
+
+<p>
+I am a quick learner and always eager to take on new challenges. I believe my positive attitude,
+strong work ethic, and willingness to learn will allow me to contribute effectively to your team.
+</p>
+
+<p>
+I am looking forward to an opportunity where I can enhance my skills and grow while adding value
+to the organization.
+</p>
+
+<p>
+Thank you for your time and consideration. I would welcome the opportunity to discuss how I can
+contribute to your organization.
+</p>
+
+<p class="signature">
+Sincerely,<br>
+<b>{{ data.name }}</b>
+</p>
+
+
+</div> <!-- cover-letter -->
+
+</div> <!-- resume-content -->
+
+<div class="actions">
+
+<button
+type="button"
+class="print-btn"
+onclick="window.print()">
+🖨 Print Resume
+</button>
+
+{% if pdf_name %}
+<a
+href="/download/{{ pdf_name }}"
+class="download-btn">
+⬇ Download Resume PDF
+</a>
+{% endif %}
+
+</div>

@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<style>
+
+/* ===========================
+   PRINT + PDF SAFE GLOBAL RESET
+=========================== */
+
+@page {
+    size: A4;
+    margin: 0;
+}
+
+html, body {
+    width: 100%;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #d9dde2;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    font-family: Arial, Helvetica, sans-serif !important;
+}
+
+* {
+    box-sizing: border-box;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+}
+
+/* ===========================
+   MAIN RESUME CONTAINER
+=========================== */
+
+.resume {
+    width: 210mm;
+    min-height: 297mm;
+    margin: 0 auto;
+    background: #ffffff;
+    overflow: hidden;
+}
+
+/* TEXT SAFETY */
+p,h1,h2,h3,h4,div,span,li {
+    word-break: break-word;
+}
+
+/* ===========================
+   HEADER (TABLE BASED = PDF SAFE)
+=========================== */
+
+.top {
+    display: table;
+    width: 100%;
+}
+
+.photo {
+    display: table-cell;
+    width: 32%;
+    background: #f2f2f2;
+    text-align: center;
+    vertical-align: middle;
+    padding: 35px 0;
+}
+
+.avatar {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    background: #ccc;
+    margin: auto;
+}
+
+.head-info {
+    display: table-cell;
+    width: 68%;
+    background: #0f819e;
+    color: #fff;
+    padding: 30px;
+    vertical-align: middle;
+}
+
+.head-info h1 {
+    font-size: 34px;
+    text-transform: uppercase;
+    margin-bottom: 5px;
+}
+
+.head-info h2 {
+    font-size: 18px;
+    margin-top: 5px;
+}
+
+.head-info p {
+    font-size: 14px;
+    margin-top: 8px;
+}
+
+/* ===========================
+   CONTACT SECTION
+=========================== */
+
+.contact {
+    background: #116b83;
+    color: #fff;
+    padding: 15px 25px;
+    display: table;
+    width: 100%;
+}
+
+.contact div {
+    display: table-cell;
+    width: 50%;
+    vertical-align: top;
+}
+
+.contact p {
+    font-size: 13px;
+    margin-bottom: 5px;
+}
+
+/* ===========================
+   MAIN SECTIONS (PDF SAFE GRID)
+=========================== */
+
+.section {
+    display: table;
+    width: 100%;
+    border-top: 1px solid #ddd;
+}
+
+.label {
+    display: table-cell;
+    width: 28%;
+    padding: 20px;
+    text-align: center;
+    background: #ffffff;
+    border-right: 1px solid #ddd;
+    vertical-align: top;
+}
+
+.label h3 {
+    font-size: 18px;
+    text-transform: uppercase;
+}
+
+.content {
+    display: table-cell;
+    width: 72%;
+    padding: 20px;
+    color: #fff;
+    vertical-align: top;
+}
+
+.blue { background: #13495d; }
+.dark { background: #4a4a4a; }
+
+.block {
+    margin-bottom: 12px;
+}
+
+/* ===========================
+   SKILLS
+=========================== */
+
+.skill {
+    display: inline-block;
+    margin: 4px;
+    padding: 6px 10px;
+    background: #1bb2d2;
+    border-radius: 20px;
+    font-size: 13px;
+}
+
+/* ===========================
+   COVER LETTER PAGE BREAK
+=========================== */
+
+.page-break {
+    page-break-before: always;
+}
+
+/* ===========================
+   COVER LETTER
+=========================== */
+
+.cover-letter {
+    padding: 25px;
+    background: #fff;
+}
+
+.cover-letter h2 {
+    margin-bottom: 10px;
+}
+
+.cover-letter p {
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 10px;
+    color: #222;
+}
+
+/* ===========================
+   PRINT FIX (VERY IMPORTANT)
+=========================== */
+
+@media print {
+
+    body {
+        background: #fff !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    .resume {
+        box-shadow: none !important;
+        margin: 0 !important;
+    }
+
+    @page {
+        size: A4;
+        margin: 0;
+    }
+    .actions {
+    display: none !important;
+}
+}
+
+/* ===========================
+   ACTION BUTTONS
+=========================== */
+
+.actions {
+    text-align: center;
+    margin: 20px 0;
+}
+
+.actions button {
+    padding: 12px 20px;
+    margin: 5px;
+    border: none;
+    background: #0f819e;
+    color: #fff;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 6px;
+}
+
+.actions button:hover {
+    background: #0c6c86;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="resume">
+
+<!-- HEADER -->
+<div class="top">
+
+<div class="photo">
+<div class="avatar"></div>
+</div>
+
+<div class="head-info">
+<h1>{{ data.name }}</h1>
+{% if data.degree %}
+<h2>{{ data.degree }}</h2>
+{% endif %}
+
+{% if data.email or data.phone %}
+<p>
+{{ data.email }}
+{% if data.email and data.phone %} | {% endif %}
+{{ data.phone }}
+</p>
+{% endif %}
+
+{% if data.linkedin or data.github %}
+<p>
+{{ data.linkedin }}
+{% if data.linkedin and data.github %} | {% endif %}
+{{ data.github }}
+</p>
+{% endif %}
+
+{% if data.portfolio or data.leetcode %}
+<p>
+{{ data.portfolio }}
+{% if data.portfolio and data.leetcode %} | {% endif %}
+{{ data.leetcode }}
+</p>
+{% endif %}
+
+{% if data.summary %}
+<p>{{ data.summary }}</p>
+{% endif %}
+
+{% if data.career_objective %}
+<p><b>Objective:</b> {{ data.career_objective }}</p>
+{% endif %}
+
+</div>
+</div>
+
+<!-- CONTACT -->
+<div class="contact">
+
+<div>
+{% if data.email %}<p><b>Email:</b> {{ data.email }}</p>{% endif %}
+{% if data.phone %}<p><b>Phone:</b> {{ data.phone }}</p>{% endif %}
+{% if data.availability %}<p><b>Availability:</b> {{ data.availability }}</p>{% endif %}
+</div>
+
+<div>
+{% if data.linkedin %}<p><b>LinkedIn:</b> {{ data.linkedin }}</p>{% endif %}
+{% if data.github %}<p><b>GitHub:</b> {{ data.github }}</p>{% endif %}
+{% if data.portfolio %}<p><b>Portfolio:</b> {{ data.portfolio }}</p>{% endif %}
+</div>
+
+</div>
+
+<!-- EDUCATION -->
+<div class="section">
+<div class="label"><h3>Education</h3></div>
+<div class="content blue">
+
+{% if data.degree %}
+<div class="block">
+<b>{{ data.degree }}</b>
+<p>{{ data.college }}</p>
+<p>{{ data.year }} {% if data.cgpa %}| CGPA: {{ data.cgpa }}{% endif %}</p>
+</div>
+{% endif %}
+
+{% if data.college12_name %}
+<div class="block">
+<p>{{ data.college12_name }} | {{ data.college12_year }} | {{ data.college12_percent }}%</p>
+</div>
+{% endif %}
+
+{% if data.school_name %}
+<div class="block">
+<p>{{ data.school_name }} | {{ data.school_year }} | {{ data.school_percent }}%</p>
+</div>
+{% endif %}
+
+{% if data.education_desc %}
+<p>{{ data.education_desc }}</p>
+{% endif %}
+
+</div>
+</div>
+
+<!-- EXPERIENCE -->
+<div class="section">
+<div class="label"><h3>Experience</h3></div>
+<div class="content dark">
+
+{% if experiences %}
+{% for exp in experiences %}
+<div class="block">
+<b>{{ exp.role }}</b>
+{% if exp.company %} - {{ exp.company }}{% endif %}
+
+<p>{{ exp.duration }}</p>
+<p>{{ exp.responsibilities }}</p>
+</div>
+{% endfor %}
+{% else %}
+<p>Fresher</p>
+{% endif %}
+
+</div>
+</div>
+
+<!-- INTERNSHIP -->
+{% if internships %}
+<div class="section">
+<div class="label"><h3>Internship</h3></div>
+<div class="content dark">
+
+{% for intern in internships %}
+<div class="block">
+<b>{{ intern.role }}</b>
+{% if intern.company %} - {{ intern.company }}{% endif %}
+<p>{{ intern.duration }}</p>
+<p>{{ intern.desc }}</p>
+</div>
+{% endfor %}
+
+</div>
+</div>
+{% endif %}
+
+<!-- SKILLS -->
+<div class="section">
+<div class="label"><h3>Skills</h3></div>
+<div class="content dark">
+
+{% for skill in skills %}
+<span class="skill">
+{{ skill.name }}
+{% if skill.level %} - {{ skill.level }}{% endif %}
+</span>
+{% endfor %}
+
+{% if tools %}<p><b>Tools:</b> {{ tools }}</p>{% endif %}
+{% if frameworks %}<p><b>Frameworks:</b> {{ frameworks }}</p>{% endif %}
+{% if languages %}<p><b>Languages:</b> {{ languages }}</p>{% endif %}
+{% if soft_skills %}<p><b>Soft Skills:</b> {{ soft_skills }}</p>{% endif %}
+
+</div>
+</div>
+
+<!-- PROJECTS -->
+{% if data.projects %}
+<div class="section">
+<div class="label"><h3>Projects</h3></div>
+<div class="content blue">
+<p>{{ data.projects }}</p>
+</div>
+</div>
+{% endif %}
+
+<!-- CERTIFICATIONS -->
+{% if certifications %}
+<div class="section">
+<div class="label"><h3>Certifications</h3></div>
+<div class="content dark">
+<p>{{ certifications }}</p>
+</div>
+</div>
+{% endif %}
+
+<!-- ACHIEVEMENTS -->
+{% if data.achievements %}
+<div class="section">
+<div class="label"><h3>Achievements</h3></div>
+<div class="content blue">
+<p>{{ data.achievements }}</p>
+</div>
+</div>
+{% endif %}
+
+
+{% if data.job_type %}
+<div class="section">
+<div class="label"><h3>Job Type</h3></div>
+<div class="content dark">
+<p>{{ data.job_type }}</p>
+</div>
+</div>
+{% endif %}
+
+{% if data.job_description %}
+<div class="section">
+<div class="label"><h3>Target Job</h3></div>
+<div class="content blue">
+<p>{{ data.job_description }}</p>
+</div>
+</div>
+{% endif %}
+
+<!-- DECLARATION -->
+<div class="section">
+<div class="label"><h3>Declaration</h3></div>
+<div class="content dark">
+<p>I hereby declare that all information is true and correct.</p>
+</div>
+</div>
+
+<!-- COVER LETTER -->
+<div class="page-break"></div>
+
+<div class="cover-letter">
+
+<h2>Cover Letter</h2>
+
+<p><b>Dear Hiring Manager,</b></p>
+
+<p>
+I am writing to express my interest in an opportunity within your organization.
+I am a motivated and dedicated candidate with strong technical and problem-solving skills.
+</p>
+
+<p>
+My academic background, projects, and hands-on experience have prepared me to contribute effectively.
+I am eager to learn, grow, and add value to your team.
+</p>
+
+<p>
+Thank you for your time and consideration. I would welcome the opportunity to discuss further.
+</p>
+
+<p>
+Sincerely,<br>
+<b>{{ data.name }}</b>
+</p>
+
+</div>
+
+</div>
+<div class="actions">
+
+<button type="button"
+onclick="window.print()">
+Print Resume
+</button>
+
+</div>
+
+<script>
+function downloadPDF() {
+    window.print(); // browser print = save as PDF option
+}
+</script>
+</body>
+</html>

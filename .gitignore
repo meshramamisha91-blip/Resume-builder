@@ -1,0 +1,22 @@
+# 🔒 Environment variables (MOST IMPORTANT)
+.env
+
+# 🗂 Database file
+users.db
+*.sqlite3
+
+# 📄 Generated PDFs (ignore files but keep folder)
+generated_pdfs/*
+
+# ⚙️ Python cache files
+__pycache__/
+*.pyc
+*.pyo
+
+# 🖥 System files
+.DS_Store
+Thumbs.db
+
+# 🧠 IDE files
+.vscode/
+.idea/

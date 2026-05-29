@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dual Dark Resume</title>
+
+<style>
+
+/* =====================================================
+   GLOBAL PDF SAFE RESET
+===================================================== */
+
+@page {
+    size: A4;
+    margin: 0;
+}
+
+html, body {
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #111111;
+    font-family: Arial, Helvetica, sans-serif !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+}
+
+* {
+    box-sizing: border-box;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+}
+
+/* ========================= RESUME ========================= */
+
+.resume {
+    width: 210mm;
+    min-height: auto;
+    margin: 0 auto;
+    background: #000;
+    overflow: visible;   /* FIX */
+    display: block;
+}
+
+/* ========================= HEADER ========================= */
+
+.header {
+    height: 190px;
+    background: #000;
+    border-bottom: 2px solid #00bfff;
+    position: relative;
+}
+
+.wave1,.wave2,.wave3{
+    position:absolute;
+    width:120%;
+    height:120px;
+    left:-10%;
+    border-radius:50%;
+    border:1px solid rgba(0,191,255,0.25);
+}
+
+.wave1{top:20px;}
+.wave2{top:55px;border-color:rgba(0,255,180,0.22);}
+.wave3{top:90px;border-color:rgba(0,191,255,0.18);}
+
+/* HEADER TABLE */
+.head-table {
+    width: 100%;
+    height: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+    position: relative;
+    z-index: 5;
+}
+
+.photo-box {
+    width: 140px;
+    text-align: center;
+    vertical-align: middle;
+    padding-left: 25px;
+}
+
+.photo {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    background: #fff;
+    border: 5px solid #00bfff;
+    line-height: 100px;
+    font-size: 40px;
+    color: #000;
+}
+
+.name-box {
+    vertical-align: middle;
+    padding-left: 10px;
+}
+
+.name-box h1 {
+    font-size: 34px;
+    margin-bottom: 5px;
+    color: #fff;
+}
+
+.name-box p {
+    font-size: 14px;
+    color: #9cecff;
+    letter-spacing: 3px;
+}
+
+/* ========================= MAIN ========================= */
+
+.main {
+    padding: 24px;
+}
+
+.layout {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+}
+
+.header {
+    break-inside: avoid;
+    page-break-inside: avoid;
+}
+
+.main {
+    padding: 24px;
+    display: block;
+    break-inside: auto;
+}
+
+td {
+    vertical-align: top;
+    break-inside: avoid;
+}
+
+.left,.center,.right {
+    vertical-align: top;
+    padding: 10px;
+}
+
+.left { width: 34%; }
+.center { width: 33%; }
+.right { width: 33%; }
+
+/* ========================= SECTION ========================= */
+
+.section {
+    margin-bottom: 20px;
+    break-inside: avoid;
+    page-break-inside: avoid;
+}
+
+.section h2 {
+    font-size: 18px;
+    border-bottom: 2px solid #00bfff;
+    padding-bottom: 5px;
+    margin-bottom: 10px;
+    color: #fff;
+}
+
+.section p, .section li {
+    font-size: 13px;
+    line-height: 1.6;
+    color: #d7d7d7;
+}
+
+/* timeline */
+.timeline {
+    border-left: 3px solid #00bfff;
+    padding-left: 12px;
+}
+
+.timeline-item {
+    margin-bottom: 15px;
+}
+
+.year {
+    color: #00bfff;
+    font-weight: bold;
+}
+
+/* skills dots */
+.dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    display: inline-block;
+    background: #555;
+    margin-right: 3px;
+}
+
+.active {
+    background: #00bfff;
+}
+
+/* circles */
+.circle {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    border: 5px solid #00bfff;
+    display: inline-block;
+    margin: 5px;
+    background: #fff;
+}
+
+/* ========================= PAGE BREAK ========================= */
+
+.page-break {
+    page-break-before: always;
+}
+
+/* ========================= COVER LETTER ========================= */
+
+.cover-letter {
+    width: 210mm;
+    min-height: 297mm;
+    margin: 0 auto;
+    display: block;
+    page-break-before: always;
+    break-before: page;
+    background: #fff;
+    color: #000;
+    padding: 20mm;
+    box-sizing: border-box;
+}
+/* ========================= BUTTONS ========================= */
+
+.actions {
+    text-align: center;
+    padding: 20px;
+    background: #000;
+}
+
+button {
+    padding: 12px 20px;
+    margin: 5px;
+    border: none;
+    background: #00bfff;
+    color: #000;
+    font-weight: bold;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+/* ========================= PRINT FIX ========================= */
+
+@media print {
+
+    html, body {
+        background: #fff !important;
+    }
+
+    .resume {
+        width: 210mm !important;
+        margin: 0 !important;
+        box-shadow: none !important;
+        min-height: auto !important;
+    }
+
+    .cover-letter {
+        width: 210mm !important;
+        margin: 0 !important;
+    }
+
+    .actions {
+        display: none !important;
+    }
+
+    table, tr, td {
+        page-break-inside: auto !important;
+        break-inside: auto !important;
+    }
+
+    .section {
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    @page {
+        size: A4;
+        margin: 0;
+    }
+
+    
+}
+</style>
+</head>
+
+<body>
+
+<!-- ================= RESUME ================= -->
+<div class="resume" id="resume-content">
+
+    <!-- HEADER -->
+    <div class="header">
+        <div class="wave1"></div>
+        <div class="wave2"></div>
+        <div class="wave3"></div>
+
+        <table class="head-table">
+            <tr>
+                <td class="photo-box">
+                    <div class="photo">👤</div>
+                </td>
+                <td class="name-box">
+                    <h1>{{ data.name }}</h1>
+                    <p>Software Developer</p>
+                </td>
+            </tr>
+        </table>
+    </div>
+
+    <!-- MAIN -->
+    <div class="main">
+
+        <table class="layout">
+            <tr>
+
+                <!-- LEFT -->
+                <td class="left">
+
+                    <div class="section">
+                        <h2>About Me</h2>
+                        {% if data.summary %}
+                            <p>{{ data.summary }}</p>
+                        {% else %}
+                            <p>{{ data.career_objective }}</p>
+                        {% endif %}
+                    </div>
+
+                    <div class="section">
+                        <h2>Hobbies & Interests</h2>
+                        <p>Reading Books</p>
+                        <p>Travelling</p>
+                        <p>Music</p>
+                        <p>Fitness</p>
+                    </div>
+
+                </td>
+
+                <!-- CENTER -->
+                <td class="center">
+
+                    <div class="section">
+                        <h2>Work Experience</h2>
+
+                        <div class="timeline">
+
+                            {% if experiences %}
+                            {% for exp in experiences %}
+
+                            <div class="timeline-item">
+                                <div class="year">{{ exp.duration }}</div>
+                                <p><b>{{ exp.role }}</b><br>{{ exp.company }}</p>
+
+                                <ul>
+                                    {% if exp.responsibilities %}
+                                    <li>{{ exp.responsibilities }}</li>
+                                    {% endif %}
+
+                                    {% if exp.achievements %}
+                                    <li>{{ exp.achievements }}</li>
+                                    {% endif %}
+                                </ul>
+                            </div>
+
+                            {% endfor %}
+                            {% endif %}
+
+                        </div>
+                    </div>
+
+                    <div class="section">
+                        <h2>Language Skills</h2>
+
+                        <p>English</p>
+                        <div>
+                            <span class="dot active"></span>
+                            <span class="dot active"></span>
+                            <span class="dot active"></span>
+                            <span class="dot active"></span>
+                            <span class="dot"></span>
+                        </div>
+
+                        <p>Hindi</p>
+                        <div>
+                            <span class="dot active"></span>
+                            <span class="dot active"></span>
+                            <span class="dot active"></span>
+                            <span class="dot active"></span>
+                            <span class="dot active"></span>
+                        </div>
+
+                    </div>
+
+                    <div class="section">
+                        <h2>Software</h2>
+                        <div>
+                            <div class="circle"></div>
+                            <div class="circle"></div>
+                            <div class="circle"></div>
+                            <div class="circle"></div>
+                            <div class="circle"></div>
+                        </div>
+                    </div>
+
+                </td>
+
+                <!-- RIGHT -->
+                <td class="right">
+
+                    <div class="section">
+                        <h2>Personal</h2>
+
+                        {% if data.email %}<p>{{ data.email }}</p>{% endif %}
+                        {% if data.phone %}<p>{{ data.phone }}</p>{% endif %}
+                        {% if data.linkedin %}<p>{{ data.linkedin }}</p>{% endif %}
+                        {% if data.github %}<p>{{ data.github }}</p>{% endif %}
+                        {% if data.portfolio %}<p>{{ data.portfolio }}</p>{% endif %}
+                        {% if data.leetcode %}<p>{{ data.leetcode }}</p>{% endif %}
+                        {% if data.availability %}<p>{{ data.availability }}</p>{% endif %}
+
+                    </div>
+
+                    <div class="section">
+                        <h2>My Specialities</h2>
+
+                        {% for skill in skills %}
+                            <p>{{ skill.name }}</p>
+                        {% endfor %}
+
+                        {% if tools %}<p>{{ tools }}</p>{% endif %}
+                        {% if frameworks %}<p>{{ frameworks }}</p>{% endif %}
+                        {% if soft_skills %}<p>{{ soft_skills }}</p>{% endif %}
+
+                    </div>
+
+                    <div class="section">
+                        <h2>References</h2>
+                        <p>{{ certifications }}</p>
+                    </div>
+
+                    <div class="section">
+                        <h2>Education</h2>
+
+                        {% if data.degree %}
+                        <p><b>{{ data.degree }}</b></p>
+                        <p>{{ data.college }}</p>
+                        <p>{{ data.year }} | CGPA: {{ data.cgpa }}</p>
+                        {% endif %}
+
+                        {% if data.education_desc %}
+                        <p>{{ data.education_desc }}</p>
+                        {% endif %}
+
+                        {% if data.college12_name %}
+                        <p>{{ data.college12_name }}</p>
+                        <p>{{ data.college12_year }} | {{ data.college12_percent }}%</p>
+                        {% endif %}
+
+                        {% if data.school_name %}
+                        <p>{{ data.school_name }}</p>
+                        <p>{{ data.school_year }} | {{ data.school_percent }}%</p>
+                        {% endif %}
+
+                    </div>
+
+                    {% if data.projects %}
+                    <div class="section">
+                        <h2>Projects</h2>
+                        <p>{{ data.projects }}</p>
+                    </div>
+                    {% endif %}
+
+                    {% if internships %}
+                    <div class="section">
+                        <h2>Internships</h2>
+
+                        {% for intern in internships %}
+                        <p><b>{{ intern.role }}</b><br>{{ intern.company }} | {{ intern.duration }}</p>
+                        <p>{{ intern.desc }}</p>
+                        {% endfor %}
+
+                    </div>
+                    {% endif %}
+
+                    {% if data.job_type %}
+                    <div class="section">
+                        <h2>Preferred Job Type</h2>
+                        <p>{{ data.job_type }}</p>
+                    </div>
+                    {% endif %}
+
+                    {% if data.job_description %}
+                    <div class="section">
+                        <h2>Target Job Description</h2>
+                        <p>{{ data.job_description }}</p>
+                    </div>
+                    {% endif %}
+
+                </td>
+
+            </tr>
+        </table>
+
+        <div class="section">
+            <h2>Declaration</h2>
+            <p>I hereby declare that the above information is true and correct...</p>
+        </div>
+
+    </div>
+</div>
+
+<!-- ================= COVER LETTER ================= -->
+<div class="cover-letter">
+
+    <h2>Cover Letter</h2>
+
+    <p><b>Dear Hiring Manager,</b></p>
+
+    <p>
+        I am writing to express my interest in an opportunity within your esteemed organization.
+        I am a motivated and dedicated fresher with a strong academic background.
+    </p>
+
+    <p>
+        I have developed skills in problem-solving, teamwork, communication, and adaptability.
+    </p>
+
+    <p>
+        I am eager to contribute and grow within your organization.
+    </p>
+
+    <p>
+        Thank you for your time and consideration.
+    </p>
+
+    <p style="margin-top:15px;">
+        Sincerely,<br>
+        <b>{{ data.name }}</b>
+    </p>
+
+</div>
+
+<!-- ================= ACTIONS (NOT PRINTED) ================= -->
+<div class="actions">
+
+<button type="button"
+onclick="window.print()">
+Print Resume
+</button>
+
+
+</div>
+
+</body>
+</html>

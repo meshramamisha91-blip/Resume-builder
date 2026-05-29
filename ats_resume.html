@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>ATS Resume</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial, sans-serif;
+}
+
+body{
+background:#f5f5f5;
+padding:20px;
+}
+
+/* MAIN */
+.resume{
+width:210mm;
+max-width:210mm;
+margin:auto;
+background:#fff;
+padding:15mm;
+line-height:1.6;
+box-sizing:border-box;
+}
+
+
+/* HEADER */
+.header{
+text-align:center;
+border-bottom:2px solid #000;
+padding-bottom:10px;
+margin-bottom:20px;
+width:100%;
+box-sizing:border-box;
+
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+}
+.header h1{
+font-size:26px;
+letter-spacing:1px;
+margin-bottom:6px;
+text-align:center;
+width:100%;
+}
+
+.header p{
+font-size:13px;
+color:#333;
+}
+
+/* SECTION */
+.section{
+margin-bottom:18px;
+}
+
+.section h2{
+font-size:16px;
+border-bottom:1px solid #000;
+margin-bottom:8px;
+padding-bottom:3px;
+}
+
+/* TEXT */
+p{
+font-size:14px;
+margin:4px 0;
+word-wrap:break-word;
+}
+
+/* LIST */
+ul{
+padding-left:18px;
+margin-top:5px;
+}
+
+li{
+font-size:14px;
+margin-bottom:4px;
+}
+
+/* JOB */
+.job{
+margin-bottom:12px;
+}
+
+/* PAGE BREAK */
+.page-break{
+page-break-before:always;
+}
+
+/* ACTION BUTTONS */
+
+.actions{
+width:210mm;
+max-width:210mm;
+margin:30px auto 40px auto;
+display:flex;
+justify-content:center;
+align-items:center;
+gap:15px;
+flex-wrap:wrap;
+}
+
+.actions button,
+.actions a,
+.download-btn,
+.print-btn{
+padding:12px 22px;
+
+border:none;
+
+background:#111;
+
+color:#fff !important;
+
+font-size:14px;
+
+font-weight:bold;
+
+border-radius:6px;
+
+cursor:pointer;
+
+transition:0.3s;
+
+text-decoration:none;
+
+display:inline-flex;
+
+align-items:center;
+
+justify-content:center;
+
+min-width:190px;
+
+height:48px;
+}
+
+.actions button:hover,
+.actions a:hover,
+.download-btn:hover,
+.print-btn:hover{
+background:#333;
+transform:translateY(-2px);
+}
+
+/* PRINT */
+/* PRINT FIX FINAL */
+
+@media print{
+
+@page{
+    size: A4;
+    margin: 0;   /* IMPORTANT */
+}
+
+html, body{
+    margin:0 !important;
+    padding:0 !important;
+    background:#fff !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+}
+
+/* Hide everything except resume */
+body *{
+    visibility:hidden;
+}
+
+.resume, .resume *{
+    visibility:visible;
+}
+
+.resume{
+    position:absolute;
+    left:0;
+    top:0;
+    width:100% !important;
+    max-width:100% !important;
+    margin:0 !important;
+    padding:10mm !important;
+    box-shadow:none !important;
+}
+
+/* Hide buttons */
+.actions{
+    display:none !important;
+}
+
+/* Prevent breaking issues */
+.section, .job{
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+}
+
+.page-break{
+    break-before: page !important;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="resume">
+
+<!-- HEADER -->
+<div class="header">
+
+<h1>{{ data.name }}</h1>
+
+{% if data.email or data.phone %}
+<p>
+{{ data.email }}
+{% if data.email and data.phone %} | {% endif %}
+{{ data.phone }}
+</p>
+{% endif %}
+
+{% if data.linkedin or data.github %}
+<p>
+{{ data.linkedin }}
+{% if data.linkedin and data.github %} | {% endif %}
+{{ data.github }}
+</p>
+{% endif %}
+
+{% if data.portfolio or data.leetcode %}
+<p>
+{{ data.portfolio }}
+{% if data.portfolio and data.leetcode %} | {% endif %}
+{{ data.leetcode }}
+</p>
+{% endif %}
+
+</div>
+
+<!-- OBJECTIVE -->
+{% if data.career_objective %}
+<div class="section">
+<h2>Career Objective</h2>
+<p>{{ data.career_objective }}</p>
+</div>
+{% endif %}
+
+<!-- SUMMARY -->
+{% if data.summary %}
+<div class="section">
+<h2>Professional Summary</h2>
+<p>{{ data.summary }}</p>
+</div>
+{% endif %}
+
+<!-- SKILLS -->
+{% if skills or tools or frameworks or languages or soft_skills %}
+<div class="section">
+<h2>Skills</h2>
+<p>
+{% for skill in skills %}
+{{ skill.name }} - {{ skill.level }}{% if not loop.last %}, {% endif %}
+{% endfor %}
+{% if tools %}, {{ tools }}{% endif %}
+{% if frameworks %}, {{ frameworks }}{% endif %}
+{% if languages %}, {{ languages }}{% endif %}
+</p>
+
+{% if soft_skills %}
+<p><b>Soft Skills:</b> {{ soft_skills }}</p>
+{% endif %}
+</div>
+{% endif %}
+
+<!-- EXPERIENCE -->
+{% if experiences %}
+<div class="section">
+<h2>Experience</h2>
+
+{% for exp in experiences %}
+<div class="job">
+
+<p><b>{{ exp.role }}</b>{% if exp.company %} - {{ exp.company }}{% endif %}</p>
+
+{% if exp.duration %}
+<p>{{ exp.duration }}</p>
+{% endif %}
+
+{% if exp.responsibilities %}
+<ul><li>{{ exp.responsibilities }}</li></ul>
+{% endif %}
+
+</div>
+{% endfor %}
+
+</div>
+{% endif %}
+
+<!-- INTERNSHIP -->
+{% if internships %}
+<div class="section">
+<h2>Internship</h2>
+
+{% for intern in internships %}
+<div class="job">
+
+<p><b>{{ intern.role }}</b>{% if intern.company %} - {{ intern.company }}{% endif %}</p>
+
+{% if intern.duration %}
+<p>{{ intern.duration }}</p>
+{% endif %}
+
+{% if intern.desc %}
+<ul><li>{{ intern.desc }}</li></ul>
+{% endif %}
+
+</div>
+{% endfor %}
+
+</div>
+{% endif %}
+
+<!-- EDUCATION -->
+<div class="section">
+<h2>Education</h2>
+
+{% if data.degree %}
+<p><b>{{ data.degree }}</b></p>
+{% endif %}
+
+{% if data.college %}
+<p>{{ data.college }}</p>
+{% endif %}
+
+{% if data.year %}
+<p>
+{{ data.year }}
+{% if data.cgpa %} | CGPA: {{ data.cgpa }}{% endif %}
+</p>
+{% endif %}
+
+{% if data.college12_name %}
+<p>{{ data.college12_name }} | {{ data.college12_year }} | {{ data.college12_percent }}%</p>
+{% endif %}
+
+{% if data.school_name %}
+<p>{{ data.school_name }} | {{ data.school_year }} | {{ data.school_percent }}%</p>
+{% endif %}
+
+{% if data.education_desc %}
+<p>{{ data.education_desc }}</p>
+{% endif %}
+
+</div>
+
+<!-- PROJECTS -->
+{% if data.projects %}
+<div class="section">
+<h2>Projects</h2>
+<p>{{ data.projects }}</p>
+</div>
+{% endif %}
+
+{% if data.job_type %}
+<div class="section">
+<h2>Preferred Job Type</h2>
+<p>{{ data.job_type }}</p>
+</div>
+{% endif %}
+
+<!-- CERTIFICATIONS -->
+{% if certifications %}
+<div class="section">
+<h2>Certifications</h2>
+<p>{{ certifications }}</p>
+</div>
+{% endif %}
+
+{% if data.job_description %}
+<div class="section">
+<h2>Target Job Description</h2>
+<p>{{ data.job_description }}</p>
+</div>
+{% endif %}
+
+
+<!-- ACHIEVEMENTS -->
+{% if data.achievements %}
+<div class="section">
+<h2>Achievements</h2>
+<p>{{ data.achievements }}</p>
+</div>
+{% endif %}
+
+<!-- AVAILABILITY -->
+{% if data.availability %}
+<div class="section">
+<h2>Availability</h2>
+<p>{{ data.availability }}</p>
+</div>
+{% endif %}
+
+<!-- DECLARATION -->
+<div class="section">
+<h2>Declaration</h2>
+<p>I hereby declare that the above information is true and correct.</p>
+</div>
+
+<!-- COVER LETTER -->
+<div class="page-break"></div>
+
+<div class="section">
+<h2>Cover Letter</h2>
+
+<p>Dear Hiring Manager,</p>
+
+<p>
+I am excited to apply for this opportunity and contribute effectively.
+</p>
+
+<p>
+My skills and projects prepare me to deliver value and grow professionally.
+</p>
+
+<p>
+Thank you for your consideration.
+</p>
+
+<p>
+Sincerely,<br>
+<b>{{ data.name }}</b>
+</p>
+
+</div>
+
+</div>
+
+<div class="actions">
+
+<button
+type="button"
+class="print-btn"
+onclick="window.print()">
+🖨 Print Resume
+</button>
+
+
+
+</div>
+
+</body>
+</html>

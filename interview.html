@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Interview Preparation</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+margin:0;
+font-family:'Poppins',sans-serif;
+background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+color:white;
+}
+
+/* HEADER */
+.header{
+text-align:center;
+padding:30px;
+}
+
+.search-box{
+text-align:center;
+margin-bottom:20px;
+}
+
+.search-box input{
+width:80%;
+max-width:500px;
+padding:12px;
+border-radius:10px;
+border:none;
+outline:none;
+}
+
+/* SECTION */
+.section{
+max-width:1000px;
+margin:auto;
+padding:15px;
+}
+
+/* CATEGORY */
+.category{
+margin-bottom:35px;
+}
+
+.category h2{
+border-left:5px solid #00c6ff;
+padding-left:10px;
+}
+
+/* QA CARD */
+.qa{
+background:rgba(255,255,255,0.08);
+padding:15px;
+border-radius:12px;
+margin:10px 0;
+cursor:pointer;
+transition:0.3s;
+}
+
+.qa:hover{
+background:rgba(255,255,255,0.15);
+}
+
+.question{
+font-weight:600;
+}
+
+.answer{
+display:none;
+margin-top:8px;
+font-size:14px;
+opacity:0.9;
+}
+
+/* BACK */
+.back{
+display:block;
+text-align:center;
+margin:30px auto;
+padding:10px;
+background:black;
+color:white;
+border-radius:8px;
+text-decoration:none;
+width:200px;
+}
+
+/* MAIN LAYOUT */
+
+.main-container{
+display:flex;
+min-height:100vh;
+}
+
+/* SIDEBAR */
+
+.sidebar{
+width:280px;
+background:rgba(0,0,0,0.3);
+padding:25px;
+backdrop-filter:blur(10px);
+position:sticky;
+top:0;
+height:100vh;
+overflow:auto;
+}
+
+.sidebar h2{
+text-align:center;
+margin-bottom:25px;
+}
+
+/* MENU BUTTON */
+
+.menu-btn{
+width:100%;
+padding:14px;
+margin-bottom:12px;
+border:none;
+border-radius:12px;
+background:rgba(255,255,255,0.08);
+color:white;
+cursor:pointer;
+transition:0.3s;
+font-size:15px;
+}
+
+.menu-btn:hover{
+background:#00c6ff;
+transform:translateX(5px);
+}
+
+.active{
+background:#00c6ff;
+}
+
+/* CONTENT */
+
+.content-area{
+flex:1;
+padding:30px;
+}
+
+/* SECTIONS */
+
+.category.section{
+display:none;
+animation:fade 0.4s ease;
+}
+
+.category.section.active-section{
+display:block;
+}
+
+/* ANIMATION */
+
+@keyframes fade{
+from{
+opacity:0;
+transform:translateY(10px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+/* MOBILE */
+
+@media(max-width:900px){
+
+.main-container{
+flex-direction:column;
+}
+
+.sidebar{
+width:100%;
+height:auto;
+position:relative;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="main-container">
+
+<!-- SIDEBAR -->
+
+<div class="sidebar">
+
+<h2>Interview Hub</h2>
+
+<button class="menu-btn active" onclick="openSection('hr', this)">
+HR Questions
+</button>
+
+<button class="menu-btn" onclick="openSection('technical', this)">
+TECHNICAL QUESTIONS
+</button>
+
+<button class="menu-btn" onclick="openSection('coding', this)">
+Coding Questions
+</button>
+
+<button class="menu-btn" onclick="openSection('fresher', this)">
+Fresher Questions
+</button>
+
+<button class="menu-btn" onclick="openSection('behavioral', this)">
+Behavioral Questions
+</button>
+
+<button class="menu-btn" onclick="openSection('core', this)">
+MECHANICAL / CIVIL / CORE
+</button>
+
+<button class="menu-btn" onclick="openSection('commerce', this)">
+COMMERCE / MANAGEMENT
+</button>
+
+</div>
+
+<!-- CONTENT -->
+
+<div class="content-area">
+
+<div class="header">
+<h1>🎯 Interview Preparation Hub</h1>
+<p>100+ Questions & Answers for Students</p>
+</div>
+
+<div class="search-box">
+<input type="text" id="search" placeholder="Search questions...">
+</div>
+
+
+<!-- ================= HR ================= -->
+<div class="category section active-section" id="hr">
+<h2>💼 HR Questions</h2>
+
+<div class="qa"><div class="question">Tell me about yourself</div><div class="answer">I am a motivated student with strong problem-solving skills.</div></div>
+<div class="qa"><div class="question">Why should we hire you?</div><div class="answer">I am a quick learner and adaptable.</div></div>
+<div class="qa"><div class="question">What motivates you?</div><div class="answer">Learning and growth.</div></div>
+<div class="qa"><div class="question">Strengths?</div><div class="answer">Problem-solving, teamwork.</div></div>
+<div class="qa"><div class="question">Weakness?</div><div class="answer">Perfectionism, improving it.</div></div>
+<div class="qa"><div class="question">5 year goal?</div><div class="answer">Strong professional position.</div></div>
+<div class="qa"><div class="question">Why this company?</div><div class="answer">Growth and learning opportunities.</div></div>
+<div class="qa"><div class="question">Hobbies?</div><div class="answer">Learning, reading.</div></div>
+<div class="qa"><div class="question">Stress handling?</div><div class="answer">Stay calm and prioritize.</div></div>
+<div class="qa"><div class="question">Team or solo?</div><div class="answer">Both.</div></div>
+<div class="qa"><div class="question">Leadership?</div><div class="answer">I take responsibility.</div></div>
+<div class="qa"><div class="question">Biggest achievement?</div><div class="answer">Completed successful project.</div></div>
+<div class="qa"><div class="question">Failure?</div><div class="answer">Learned from mistakes.</div></div>
+<div class="qa"><div class="question">Time management?</div><div class="answer">Prioritize tasks.</div></div>
+<div class="qa"><div class="question">Conflict handling?</div><div class="answer">Communication.</div></div>
+<div class="qa"><div class="question">Relocation?</div><div class="answer">Yes.</div></div>
+<div class="qa"><div class="question">Salary expectation?</div><div class="answer">As per company standards.</div></div>
+<div class="qa"><div class="question">Why fresher?</div><div class="answer">Ready to learn.</div></div>
+<div class="qa"><div class="question">Work under pressure?</div><div class="answer">Yes.</div></div>
+<div class="qa"><div class="question">Biggest challenge?</div><div class="answer">Handled project deadline.</div></div>
+<div class="qa"><div class="question">Dream job?</div><div class="answer">Growth-focused role.</div></div>
+<div class="qa"><div class="question">What makes you unique?</div><div class="answer">Consistency.</div></div>
+<div class="qa"><div class="question">Quick learner?</div><div class="answer">Yes.</div></div>
+<div class="qa"><div class="question">Work ethics?</div><div class="answer">Honest and dedicated.</div></div>
+<div class="qa"><div class="question">Ready for overtime?</div><div class="answer">Yes.</div></div>
+</div>
+
+<!-- ================= TECH ================= -->
+ <div class="category section" id="technical">
+<h2>💼 TECHNICAL QUESTIONS</h2>
+
+<div class="qa"><div class="question">What is Python?</div><div class="answer">High-level language.</div></div>
+<div class="qa"><div class="question">HTML?</div><div class="answer">Structure of web.</div></div>
+<div class="qa"><div class="question">CSS?</div><div class="answer">Styling language.</div></div>
+<div class="qa"><div class="question">JS?</div><div class="answer">Interactive web.</div></div>
+<div class="qa"><div class="question">API?</div><div class="answer">Communication bridge.</div></div>
+<div class="qa"><div class="question">Database?</div><div class="answer">Data storage.</div></div>
+<div class="qa"><div class="question">SQL?</div><div class="answer">Query language.</div></div>
+<div class="qa"><div class="question">Git?</div><div class="answer">Version control.</div></div>
+<div class="qa"><div class="question">Cloud?</div><div class="answer">Internet services.</div></div>
+<div class="qa"><div class="question">OOP?</div><div class="answer">Object based.</div></div>
+<div class="qa"><div class="question">Class?</div><div class="answer">Blueprint of object.</div></div>
+<div class="qa"><div class="question">Object?</div><div class="answer">Instance of class.</div></div>
+<div class="qa"><div class="question">Encapsulation?</div><div class="answer">Data hiding.</div></div>
+<div class="qa"><div class="question">Inheritance?</div><div class="answer">Reuse properties.</div></div>
+<div class="qa"><div class="question">Polymorphism?</div><div class="answer">Multiple forms.</div></div>
+<div class="qa"><div class="question">HTTP?</div><div class="answer">Web protocol.</div></div>
+<div class="qa"><div class="question">HTTPS?</div><div class="answer">Secure HTTP.</div></div>
+<div class="qa"><div class="question">Frontend?</div><div class="answer">User interface.</div></div>
+<div class="qa"><div class="question">Backend?</div><div class="answer">Server side.</div></div>
+<div class="qa"><div class="question">Framework?</div><div class="answer">Prebuilt structure.</div></div>
+<div class="qa"><div class="question">Django?</div><div class="answer">Python framework.</div></div>
+<div class="qa"><div class="question">Flask?</div><div class="answer">Micro framework.</div></div>
+<div class="qa"><div class="question">JSON?</div><div class="answer">Data format.</div></div>
+<div class="qa"><div class="question">AJAX?</div><div class="answer">Async request.</div></div>
+<div class="qa"><div class="question">Cache?</div><div class="answer">Temporary storage.</div></div>
+<div class="qa"><div class="question">Server?</div><div class="answer">Provides service.</div></div>
+<div class="qa"><div class="question">Client?</div><div class="answer">Requests service.</div></div>
+<div class="qa"><div class="question">Algorithm?</div><div class="answer">Step solution.</div></div>
+<div class="qa"><div class="question">Data structure?</div><div class="answer">Data organization.</div></div>
+<div class="qa"><div class="question">Compiler?</div><div class="answer">Convert code.</div></div>
+<div class="qa"><div class="question">Compiler?</div>
+<div class="answer">Convert code.</div></div>
+</div>
+
+<!-- ================= CODING ================= -->
+<div class="category section" id="coding">
+<h2>🧠 Coding Questions</h2>
+
+<div class="qa"><div class="question">Loop?</div><div class="answer">Repeat code.</div></div>
+<div class="qa"><div class="question">Recursion?</div><div class="answer">Function calls itself.</div></div>
+<div class="qa"><div class="question">Array?</div><div class="answer">Collection.</div></div>
+<div class="qa"><div class="question">Reverse string?</div><div class="answer">str[::-1]</div></div>
+<div class="qa"><div class="question">Variable?</div><div class="answer">Store data.</div></div>
+<div class="qa"><div class="question">Function?</div><div class="answer">Reusable code.</div></div>
+<div class="qa"><div class="question">Debugging?</div><div class="answer">Fix errors.</div></div>
+<div class="qa"><div class="question">Syntax error?</div><div class="answer">Wrong format.</div></div>
+<div class="qa"><div class="question">Runtime error?</div><div class="answer">Error during execution.</div></div>
+<div class="qa"><div class="question">Logical error?</div><div class="answer">Wrong output.</div></div>
+<div class="qa"><div class="question">Stack?</div><div class="answer">LIFO structure.</div></div>
+<div class="qa"><div class="question">Queue?</div><div class="answer">FIFO structure.</div></div>
+<div class="qa"><div class="question">Linked list?</div><div class="answer">Connected nodes.</div></div>
+<div class="qa"><div class="question">Binary search?</div><div class="answer">Divide search.</div></div>
+<div class="qa"><div class="question">Sorting?</div><div class="answer">Arrange data.</div></div>
+<div class="qa"><div class="question">Merge sort?</div><div class="answer">Divide & merge.</div></div>
+<div class="qa"><div class="question">Quick sort?</div><div class="answer">Pivot based.</div></div>
+<div class="qa"><div class="question">Time complexity?</div><div class="answer">Efficiency measure.</div></div>
+<div class="qa"><div class="question">Space complexity?</div><div class="answer">Memory usage.</div></div>
+<div class="qa"><div class="question">Recursion limit?</div><div class="answer">Max calls.</div></div>
+</div>
+
+<!-- ================= FRESHER ================= -->
+<div class="category section" id="fresher">
+<h2>🎓 Fresher Questions</h2>
+
+<div class="qa"><div class="question">Are you willing to relocate?</div>
+<div class="answer">Yes, I am flexible.</div></div>
+
+<div class="qa"><div class="question">What are your hobbies?</div>
+<div class="answer">Learning tech, reading.</div></div>
+
+<div class="qa"><div class="question">Do you have experience?</div>
+<div class="answer">Yes, through projects.</div></div>
+
+<div class="qa"><div class="question">Short term goal?</div>
+<div class="answer">Get job and improve skills.</div></div>
+
+<div class="qa"><div class="question">Long term goal?</div>
+<div class="answer">Become expert in field.</div></div>
+
+</div>
+
+<!-- ================= BEHAVIORAL ================= -->
+<div class="category section" id="behavioral">
+<h2>🧩 Behavioral Questions</h2>
+
+<div class="qa"><div class="question">Describe a challenge</div>
+<div class="answer">Handled project deadline using planning.</div></div>
+
+<div class="qa"><div class="question">Team conflict?</div>
+<div class="answer">Resolved with communication.</div></div>
+
+<div class="qa"><div class="question">Failure handling?</div>
+<div class="answer">Learn and improve.</div></div>
+
+<div class="qa"><div class="question">Time management?</div>
+<div class="answer">Prioritize tasks.</div></div>
+
+<div class="qa"><div class="question">Leadership example?</div>
+<div class="answer">Led project team successfully.</div></div>
+
+</div>
+<div class="category section" id="core">
+<h2>🧩 MECHANICAL / CIVIL / CORE STUDENTS </h2>
+
+<div class="qa"><div class="question">Explain your core subject basics</div>
+<div class="answer">I have strong knowledge of fundamental concepts and their practical applications.</div></div>
+
+<div class="qa"><div class="question">What is your favorite subject?</div>
+<div class="answer">My favorite subject is ___ because it helps in solving real-world engineering problems.</div></div>
+
+<div class="qa"><div class="question">What is quality control?</div>
+<div class="answer">It ensures products meet required standards.</div></div>
+
+<div class="qa"><div class="question">What is safety in engineering?</div>
+<div class="answer">Ensuring safe working conditions to avoid hazards.</div></div>
+
+<div class="qa"><div class="question">What is project management?</div>
+<div class="answer">Planning and executing tasks efficiently.</div></div>
+</div>
+
+<div class="category section" id="commerce">
+<h2>🧩 COMMERCE / MANAGEMENT STUDENTS</h2>
+
+<div class="qa"><div class="question">What is accounting?</div>
+<div class="answer">Accounting is recording financial transactions.</div></div>
+
+<div class="qa"><div class="question">What is marketing?</div>
+<div class="answer">Promoting products/services.</div></div>
+
+<div class="qa"><div class="question">What is management?</div>
+<div class="answer">Planning and controlling resources.</div></div>
+
+<div class="qa"><div class="question">What is profit?</div>
+<div class="answer">Income minus expenses.</div></div>
+
+<div class="qa"><div class="question">What is business strategy?</div>
+<div class="answer">Plan to achieve business goals.</div></div>
+</div>
+
+
+<a href="/dashboard" class="back">⬅ Back to Dashboard</a>
+
+<script>
+
+document.querySelectorAll(".qa").forEach(box=>{
+box.addEventListener("click",()=>{
+let ans = box.querySelector(".answer");
+ans.style.display = ans.style.display === "block" ? "none" : "block";
+});
+});
+
+document.getElementById("search").addEventListener("keyup",function(){
+let value = this.value.toLowerCase();
+document.querySelectorAll(".qa").forEach(q=>{
+q.style.display = q.innerText.toLowerCase().includes(value) ? "" : "none";
+});
+});
+
+function openSection(id, element){
+
+document.querySelectorAll(".category.section").forEach(sec=>{
+sec.classList.remove("active-section");
+});
+
+document.getElementById(id).classList.add("active-section");
+
+document.querySelectorAll(".menu-btn").forEach(btn=>{
+btn.classList.remove("active");
+});
+
+element.classList.add("active");
+
+}
+
+</script>
+</div>
+</div>
+</body>
+</html>
